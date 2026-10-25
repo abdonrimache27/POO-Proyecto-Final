@@ -1,0 +1,16 @@
+=== HERENCIA Y MRO ===
+Usuario: U002
+Operador: OP002
+Persona: Alex Demo
+UserOperator -> User -> Operator -> Person -> ABC -> object
+Es usuario: True
+Es operador: True
+=== COMPOSICIÓN ===
+El estacionamiento es un espacio: False
+Disponibles: 2
+Reserva: 1 reserved
+Ingreso: 1 occupied used
+1 | observación: Señal deteriorada
+Permanencia en minutos: 90
+Estado final: available
+Disponibles: 2
