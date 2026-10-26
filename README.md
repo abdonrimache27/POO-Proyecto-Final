@@ -18,6 +18,12 @@ Ejecutar ambos comandos desde la carpeta del proyecto. La demostración usa
 datos ficticios y horas fijas para que el resultado sea reproducible.
 La salida esperada está en `demo_output.txt`.
 
+## Requisitos del sistema
+
+La base del diseño está en [Requisitos funcionales y no funcionales](requisitos.md).
+Incluye ocho requisitos funcionales, seis no funcionales y sus criterios de verificación,
+con el alcance y las condiciones de operación de esta implementación.
+
 ## Organización
 
 - `people.py`: personas, contrato abstracto y jerarquía de roles.
