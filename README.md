@@ -34,7 +34,7 @@ con el alcance y las condiciones de operación de esta implementación.
 - `test_project.py`: pruebas de integración y de reglas del modelo.
 - `uml.md`: modelo UML completo en Mermaid y correspondencia de nombres.
 - `uml_roles.png`, `uml_spaces.png`, `uml_events.png`: vistas del modelo.
-- `Trabajo_Final_POO_Estacionamiento.docx`: informe y código completo numerado.
+- `Trabajo_Final_POO_Estacionamiento.docx`:
 
 Los identificadores están en inglés; los comentarios y la explicación están en español. Las clases originales se conservan como
 `User`, `Vehicle`, `ParkingSpace`, `ParkingRecord`, `Reservation` e `Incident`.
