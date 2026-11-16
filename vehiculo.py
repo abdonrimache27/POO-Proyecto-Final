@@ -1,3 +1,4 @@
+from validaciones import placa as validar_placa, texto
 """Vehículo: clase concreta y propiedad validada."""
 
 
@@ -5,10 +6,10 @@ class Vehiculo:
     def __init__(self, placa, marca, modelo, color, tipo):
         if not isinstance(placa, str) or not placa.strip():
             raise ValueError("La placa es obligatoria")
-        self.__placa = placa.strip().upper()
-        self.__marca = marca
-        self.__modelo = modelo
-        self.__color = color
+        self.__placa = validar_placa(placa)
+        self.__marca = texto(marca, "Marca", 40)
+        self.__modelo = texto(modelo, "Modelo", 40)
+        self.__color = texto(color, "Color", 40)
         self.tipo = tipo
 
     @property

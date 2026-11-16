@@ -1,3 +1,4 @@
+from validaciones import codigo as validar_codigo, placa as validar_placa, entero_positivo
 from datetime import datetime, timedelta
 from personas import Usuario, Operador
 from vehiculo import Vehiculo
@@ -17,7 +18,7 @@ def ejecutar():
         estacionamiento.agregar_espacio(numero, 'Principal', tipo)
     usuarios = []
     vehiculos = []
-    operador = Operador('Operador de turno', 'DEMO', 'OP01')
+    operador = Operador('Operador de turno', '00000000', 'OP01')
     print(estacionamiento.nombre)
     operador.mostrar_informacion()
     while True:
@@ -30,14 +31,16 @@ def ejecutar():
             if opcion == '0':
                 print('Sesión finalizada.'); break
             elif opcion == '1':
-                codigo = input('Código de usuario: ').strip()
+                codigo = validar_codigo(input('Código de usuario: '))
                 if any(u.codigo_usuario == codigo for u in usuarios) or not codigo:
                     raise ValueError('Código vacío o repetido')
-                usuario = Usuario(input('Nombre completo: '), input('Documento: '), codigo)
+                usuario = Usuario(input('Nombre completo: '), input('DNI (8 dígitos): '), codigo)
+                if any(u.documento == usuario.documento for u in usuarios):
+                    raise ValueError('El DNI ya está registrado')
                 usuarios.append(usuario)
                 print('Usuario registrado')
             elif opcion == '2':
-                placa = input('Placa: ').strip().upper()
+                placa = validar_placa(input('Placa: '))
                 if any(v.placa == placa for v in vehiculos):
                     raise ValueError('La placa ya está registrada')
                 vehiculo = Vehiculo(placa, input('Marca: '), input('Modelo: '),
@@ -49,30 +52,31 @@ def ejecutar():
                 for espacio in estacionamiento.espacios:
                     print(espacio.numero, espacio.tipo_permitido, espacio.estado)
             elif opcion in ('4', '6'):
-                usuario = buscar(usuarios, 'codigo_usuario', input('Código de usuario: ').strip())
-                vehiculo = buscar(vehiculos, 'placa', input('Placa: ').strip().upper())
+                usuario = buscar(usuarios, 'codigo_usuario', validar_codigo(input('Código de usuario: ')))
+                vehiculo = buscar(vehiculos, 'placa', validar_placa(input('Placa: ')))
                 numero = input('Espacio: ').strip().upper()
                 ahora = datetime.now()
                 if opcion == '4':
                     registro = estacionamiento.registrar_ingreso(usuario, vehiculo, numero, ahora)
                     print('Ingreso registrado. Número:', registro.codigo)
                 else:
-                    minutos = int(input('Duración de la reserva en minutos: '))
+                    minutos = entero_positivo(input('Duración de la reserva en minutos (1 a 1440): '), 'Duración', 1440)
                     reserva = estacionamiento.reservar(usuario, vehiculo, numero, ahora,
                                                        ahora + timedelta(minutes=minutos))
                     print('Reserva registrada. Número:', reserva.codigo)
             elif opcion == '5':
-                minutos = estacionamiento.registrar_salida(int(input('Número de registro: ')), datetime.now())
+                minutos = estacionamiento.registrar_salida(entero_positivo(input('Número de registro: '), 'Registro'), datetime.now())
                 print('Salida registrada. Permanencia:', minutos, 'minutos')
             elif opcion == '7':
                 estacionamiento.actualizar(datetime.now())
-                estacionamiento.cancelar_reserva(int(input('Número de reserva: ')))
+                estacionamiento.cancelar_reserva(entero_positivo(input('Número de reserva: '), 'Reserva'))
                 print('Reserva cancelada')
             elif opcion == '8':
                 evento = estacionamiento.registrar_incidencia(datetime.now(), input('Tipo: '),
                                                               input('Descripción: '))
                 print(evento.detalle())
             elif opcion == '9':
+                estacionamiento.actualizar(datetime.now())
                 for registro in estacionamiento.registros:
                     print(registro.codigo, registro.usuario.nombre_completo,
                           registro.vehiculo.placa, registro.espacio.numero,
@@ -87,7 +91,7 @@ def ejecutar():
                 for vehiculo in vehiculos:
                     print(vehiculo.placa, vehiculo.marca, vehiculo.tipo)
             elif opcion == '11':
-                usuario = buscar(usuarios, 'codigo_usuario', input('Código de usuario: ').strip())
+                usuario = buscar(usuarios, 'codigo_usuario', validar_codigo(input('Código de usuario: ')))
                 respuesta = input('¿Autorizar ingreso? (s/n): ').strip().lower()
                 if respuesta not in ('s', 'n'):
                     raise ValueError('Responda s o n')

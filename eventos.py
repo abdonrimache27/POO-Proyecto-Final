@@ -1,3 +1,4 @@
+from validaciones import texto
 """Registros que guardan referencias a otros objetos."""
 
 
@@ -111,8 +112,8 @@ class Incidencia:
             raise ValueError("Describa la incidencia")
         self.__codigo = codigo
         self.__momento = momento
-        self.__tipo = tipo
-        self.__descripcion = descripcion
+        self.__tipo = texto(tipo, "Tipo", 40)
+        self.__descripcion = texto(descripcion, "Descripción", 300)
         self.__usuario = usuario
         self.__vehiculo = vehiculo
         self.__espacio = espacio

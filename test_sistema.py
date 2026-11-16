@@ -10,7 +10,7 @@ class ProjectTests(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 10, 25, 8)
         self.fin = self.now + timedelta(minutes=30)
-        self.usuario = Usuario("Ana Demo", "DEMO", "U1")
+        self.usuario = Usuario("Ana Demo", "00000001", "U1")
         self.car = Vehiculo("DEM-001", "M", "X", "azul", "auto")
         self.lot = Estacionamiento("Demo")
         self.espacio = self.lot.agregar_espacio("A1", "A", "auto")
@@ -18,7 +18,7 @@ class ProjectTests(unittest.TestCase):
 
     def test_abstract_contract(self):
         with self.assertRaises(TypeError):
-            Persona("Ana", "DEMO")
+            Persona("Ana", "00000001")
 
     def test_setters_preserve_valid_state(self):
         with self.assertRaises(ValueError):
@@ -32,7 +32,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(self.car.tipo, "auto")
 
     def test_diamond(self):
-        dual = UsuarioOperador("Alex", "DEMO", "U2", "O2")
+        dual = UsuarioOperador("Alex", "00000001", "U2", "O2")
         self.assertIsInstance(dual, Usuario)
         self.assertIsInstance(dual, Operador)
         self.assertEqual(UsuarioOperador.__mro__[:4],
@@ -68,7 +68,7 @@ class ProjectTests(unittest.TestCase):
     def test_reserved_space_and_vehicle(self):
         booking = self.lot.reservar(self.usuario, self.car,
                                    "A1", self.now, self.fin)
-        other = Usuario("Otra persona", "DEMO2", "U2")
+        other = Usuario("Otra persona", "00000002", "U2")
         with self.assertRaises(ValueError):
             self.lot.registrar_ingreso(other, self.car, "A1", self.now)
         with self.assertRaises(ValueError):

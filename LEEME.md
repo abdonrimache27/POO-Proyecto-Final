@@ -23,3 +23,23 @@ Para verificar el programa:
 ```powershell
 python -m unittest -v
 ```
+
+## Validaciones de entrada
+
+El DNI debe contener exactamente ocho dígitos del 0 al 9, sin letras ni espacios.
+Se conserva como texto para admitir ceros iniciales. No se admiten usuarios con
+el mismo DNI durante la sesión. Esta comprobación valida el formato, no consulta
+la identidad en RENIEC.
+
+Los nombres admiten letras, espacios, apóstrofos y guiones. Los códigos se
+normalizan a mayúsculas y admiten letras, números y guiones entre grupos.
+Las placas admiten seis caracteres alfanuméricos, con guion central opcional;
+se normalizan para detectar duplicados. Es una regla del proyecto para los
+vehículos admitidos, no un catálogo de todos los formatos de placa existentes.
+
+Marca, modelo, color, tipo y descripción de incidencia deben estar completos.
+El menú admite reservas de 1 a 1440 minutos. Los números de registro y reserva
+deben ser enteros positivos. Las entradas inválidas muestran un mensaje y
+permiten continuar con el menú.
+
+Las veinte pruebas se ejecutan con `python -m unittest -v`.

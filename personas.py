@@ -1,3 +1,4 @@
+from validaciones import nombre, dni, codigo
 """Personas que utilizan el estacionamiento."""
 from abc import ABC, abstractmethod
 
@@ -7,7 +8,7 @@ class Persona(ABC):
 
     def __init__(self, nombre_completo, documento):
         self.nombre_completo = nombre_completo
-        self.__documento = documento
+        self.__documento = dni(documento)
 
     @property
     def nombre_completo(self):
@@ -17,7 +18,7 @@ class Persona(ABC):
     def nombre_completo(self, value):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("El nombre no puede estar vacío")
-        self.__nombre_completo = value.strip()
+        self.__nombre_completo = nombre(value)
 
     @abstractmethod
     def describir_rol(self):
@@ -34,8 +35,8 @@ class Persona(ABC):
 class Usuario(Persona):
     def __init__(self, nombre_completo, documento, codigo_usuario,
                  autorizado=True):
-        super().__init__(nombre_completo, documento)
-        self.__codigo_usuario = codigo_usuario
+        Persona.__init__(self, nombre_completo, documento)
+        self.__codigo_usuario = codigo(codigo_usuario)
         self.autorizado = autorizado
 
     @property
@@ -63,7 +64,7 @@ class Usuario(Persona):
 class Operador(Persona):
     def __init__(self, nombre_completo, documento, codigo_empleado):
         super().__init__(nombre_completo, documento)
-        self.__codigo_empleado = codigo_empleado
+        self.__codigo_empleado = codigo(codigo_empleado)
 
     def describir_rol(self):
         return "Operador del estacionamiento"
@@ -82,25 +83,17 @@ class UsuarioOperador(Usuario, Operador):
 
     def __init__(self, nombre_completo, documento, codigo_usuario,
                  codigo_empleado, autorizado=True):
-        # Inicializar la base común una sola vez.
-        Persona.__init__(self, nombre_completo, documento)
-        self.__codigo_usuario = codigo_usuario
-        self.__codigo_empleado = codigo_empleado
-        self.__autorizado = autorizado
+        Usuario.__init__(self, nombre_completo, documento, codigo_usuario, autorizado)
+        self.__codigo_empleado = codigo(codigo_empleado)
 
     def describir_rol(self):
         return "Usuario y operador del estacionamiento"
 
     @property
-    def autorizado(self):
-        return self.__autorizado
-
-    @property
     def codigo_empleado(self):
         return self.__codigo_empleado
 
-    @property
-    def codigo_usuario(self):
-        return self.__codigo_usuario
-
-    # display_info se hereda; super() recorre el MRO real.
+    def mostrar_informacion(self):
+        print(f"Operador: {self.codigo_empleado}")
+        print(f"Usuario: {self.codigo_usuario}")
+        Persona.mostrar_informacion(self)
