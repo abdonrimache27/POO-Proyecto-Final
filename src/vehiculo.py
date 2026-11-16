@@ -23,8 +23,10 @@ class Vehiculo:
 
     @tipo.setter
     def tipo(self, value):
-        if value not in ("auto", "moto"):
-            raise ValueError("Tipo permitido: auto o moto")
+        if value not in ("auto", "moto", "motocicleta", "mototaxi", "camioneta"):
+            raise ValueError("Tipo de vehículo no admitido")
+        if hasattr(self, "TIPO") and value != self.TIPO:
+            raise ValueError("El tipo corresponde a la clase del vehículo")
         self.__tipo = value
 
     @property
@@ -38,3 +40,27 @@ class Vehiculo:
     @property
     def modelo(self):
         return self.__modelo
+
+
+class Motocicleta(Vehiculo):
+    TIPO = "motocicleta"
+    def __init__(self, placa, marca, modelo, color):
+        super().__init__(placa, marca, modelo, color, "motocicleta")
+
+
+class Mototaxi(Vehiculo):
+    TIPO = "mototaxi"
+    def __init__(self, placa, marca, modelo, color):
+        super().__init__(placa, marca, modelo, color, "mototaxi")
+
+
+class Auto(Vehiculo):
+    TIPO = "auto"
+    def __init__(self, placa, marca, modelo, color):
+        super().__init__(placa, marca, modelo, color, "auto")
+
+
+class Camioneta(Vehiculo):
+    TIPO = "camioneta"
+    def __init__(self, placa, marca, modelo, color):
+        super().__init__(placa, marca, modelo, color, "camioneta")

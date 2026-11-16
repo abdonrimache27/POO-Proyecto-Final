@@ -1,10 +1,11 @@
+from cobros import Tarifario, Cotizacion, Pago
 """Administración de espacios y operaciones."""
 from eventos import Registro, Reserva, Incidencia
 
 
 class Espacio:
     def __init__(self, numero, zona, tipo_permitido):
-        if tipo_permitido not in ("auto", "moto"):
+        if tipo_permitido not in ("auto", "moto", "motocicleta", "mototaxi", "camioneta"):
             raise ValueError("Tipo de espacio inválido")
         self.__numero = numero
         self.__zona = zona
@@ -47,6 +48,9 @@ class Estacionamiento:
         self.__registros = []
         self.__reservas = []
         self.__incidencias = []
+        self.__tarifario = Tarifario()
+        self.__pagos = []
+        self.__tarifas_ingreso = {}
 
     def agregar_espacio(self, numero, zona, tipo_permitido):
         for espacio in self.__espacios:
@@ -134,6 +138,7 @@ class Estacionamiento:
             matching.finalizar("utilizada")
         espacio._cambiar_estado("ocupado")
         self.__registros.append(record)
+        self.__tarifas_ingreso[codigo] = self.__tarifario.tarifa(vehiculo.tipo)
         return record
 
     def registrar_salida(self, codigo, momento):
@@ -173,3 +178,42 @@ class Estacionamiento:
     @property
     def incidencias(self):
         return tuple(self.__incidencias)
+
+    @property
+    def tarifario(self):
+        return self.__tarifario
+
+    @property
+    def pagos(self):
+        return tuple(self.__pagos)
+
+    def cotizar_salida(self, codigo, momento):
+        registro = next((r for r in self.__registros if r.codigo == codigo), None)
+        if registro is None:
+            raise ValueError("El registro no existe")
+        if registro.salida is not None:
+            raise ValueError("El registro ya está cerrado")
+        return Cotizacion(registro, momento, self.__tarifas_ingreso[codigo])
+
+    def cobrar_salida(self, cotizacion, medio, recibido=None, referencia=""):
+        registro = next((r for r in self.__registros
+                         if r is cotizacion.registro), None)
+        if registro is None:
+            raise ValueError("La cotización no pertenece a este estacionamiento")
+        actual = self.cotizar_salida(registro.codigo, cotizacion.salida)
+        pago = Pago(len(self.__pagos) + 1, actual, medio, recibido, referencia)
+        registro.cerrar(actual.salida)
+        registro.espacio._cambiar_estado("disponible")
+        self.__pagos.append(pago)
+        return pago
+
+    def ticket_ingreso(self, registro):
+        if not any(r is registro for r in self.__registros):
+            raise ValueError("El registro no pertenece a este estacionamiento")
+        tarifa = self.__tarifas_ingreso[registro.codigo]
+        return (f"\nTICKET DE INGRESO {registro.codigo:06d}\n"
+                f"{self.nombre}\nPlaca: {registro.vehiculo.placa}\n"
+                f"Vehículo: {registro.vehiculo.tipo}\nEspacio: {registro.espacio.numero}\n"
+                f"Ingreso: {registro.entrada:%d/%m/%Y %H:%M:%S}\n"
+                f"Tarifa: S/ {tarifa:.2f} por hora iniciada\n"
+                "Conserve el número de ticket para la salida.")

@@ -1,7 +1,9 @@
 from validaciones import codigo as validar_codigo, placa as validar_placa, entero_positivo
 from datetime import datetime, timedelta
 from personas import Usuario, Operador
-from vehiculo import Vehiculo
+from vehiculo import Motocicleta, Mototaxi, Auto, Camioneta
+from validaciones import dni, nombre, texto
+from cobros import Pago, importe
 from estacionamiento import Estacionamiento
 
 
@@ -12,9 +14,73 @@ def buscar(coleccion, atributo, valor):
     raise ValueError('No se encontró el dato solicitado')
 
 
+def solicitar(mensaje, validar):
+    while True:
+        valor = input(mensaje)
+        if valor.strip().lower() == '/cancelar':
+            raise ValueError('Operación cancelada')
+        try:
+            return validar(valor)
+        except ValueError as error:
+            print(error)
+
+
+def unico(valor, objetos, atributo, validar, mensaje):
+    valor = validar(valor)
+    if any(getattr(objeto, atributo) == valor for objeto in objetos):
+        raise ValueError(mensaje)
+    return valor
+
+
+def elegir_vehiculo():
+    print('1. Motocicleta  2. Mototaxi  3. Auto  4. Camioneta')
+    numero = solicitar('Tipo de vehículo: ',
+                       lambda v: entero_positivo(v, 'Opción', 4))
+    return (Motocicleta, Mototaxi, Auto, Camioneta)[numero - 1]
+
+
+def cobrar(estacionamiento):
+    codigo = solicitar('Número de ticket: ', entero_positivo)
+    cotizacion = estacionamiento.cotizar_salida(codigo, datetime.now())
+    print(cotizacion.detalle())
+    print('La hora de salida se fija al iniciar este cobro.')
+    for i, medio in enumerate(Pago.MEDIOS, 1):
+        print(f'{i}. {medio.capitalize()}')
+    numero = solicitar('Medio de pago: ',
+                       lambda v: entero_positivo(v, 'Opción', len(Pago.MEDIOS)))
+    medio = Pago.MEDIOS[numero - 1]
+    recibido = None
+    referencia = ''
+    if medio == 'efectivo':
+        def validar_efectivo(valor):
+            monto = importe(valor)
+            if monto < cotizacion.total:
+                raise ValueError('El efectivo no cubre el total. Ingrese otro importe.')
+            return monto
+        recibido = solicitar('Efectivo recibido S/: ', validar_efectivo)
+    else:
+        referencia = solicitar('Referencia de operación (sin datos de tarjeta): ',
+                               lambda v: texto(v, 'Referencia', 60))
+        print('Verifique la operación antes de confirmar su registro.')
+    confirmar = solicitar('¿Confirmar pago y salida? (s/n): ', respuesta_si_no)
+    if not confirmar:
+        print('Cobro cancelado. El vehículo continúa dentro.')
+        return
+    pago = estacionamiento.cobrar_salida(cotizacion, medio, recibido, referencia)
+    print(pago.comprobante())
+
+
+def respuesta_si_no(valor):
+    valor = valor.strip().lower()
+    if valor not in ('s', 'n'):
+        raise ValueError('Responda s o n')
+    return valor == 's'
+
+
 def ejecutar():
     estacionamiento = Estacionamiento('Estacionamiento UNSCH')
-    for numero, tipo in [('A01', 'auto'), ('A02', 'auto'), ('M01', 'moto')]:
+    for numero, tipo in [('A01', 'auto'), ('A02', 'auto'), ('M01', 'motocicleta'),
+                         ('T01', 'mototaxi'), ('C01', 'camioneta')]:
         estacionamiento.agregar_espacio(numero, 'Principal', tipo)
     usuarios = []
     vehiculos = []
@@ -25,27 +91,28 @@ def ejecutar():
         print('\n1. Registrar usuario\n2. Registrar vehículo\n3. Ver espacios'
               '\n4. Registrar ingreso\n5. Registrar salida\n6. Reservar espacio'
               '\n7. Cancelar reserva\n8. Registrar incidencia\n9. Ver registros'
-              '\n10. Ver usuarios y vehículos\n11. Cambiar autorización\n0. Salir')
+              '\n10. Ver usuarios y vehículos\n11. Cambiar autorización'
+              '\n12. Ver tarifario\n13. Ver comprobantes\n0. Salir')
         opcion = input('Seleccione una opción: ').strip()
         try:
             if opcion == '0':
                 print('Sesión finalizada.'); break
             elif opcion == '1':
-                codigo = validar_codigo(input('Código de usuario: '))
-                if any(u.codigo_usuario == codigo for u in usuarios) or not codigo:
-                    raise ValueError('Código vacío o repetido')
-                usuario = Usuario(input('Nombre completo: '), input('DNI (8 dígitos): '), codigo)
-                if any(u.documento == usuario.documento for u in usuarios):
-                    raise ValueError('El DNI ya está registrado')
-                usuarios.append(usuario)
+                codigo = solicitar('Código de usuario: ', lambda v: unico(
+                    v, usuarios, 'codigo_usuario', validar_codigo, 'El código ya existe'))
+                nombres = solicitar('Nombre completo: ', nombre)
+                documento = solicitar('DNI: ', lambda v: unico(
+                    v, usuarios, 'documento', dni, 'El DNI ya está registrado'))
+                usuarios.append(Usuario(nombres, documento, codigo))
                 print('Usuario registrado')
             elif opcion == '2':
-                placa = validar_placa(input('Placa: '))
-                if any(v.placa == placa for v in vehiculos):
-                    raise ValueError('La placa ya está registrada')
-                vehiculo = Vehiculo(placa, input('Marca: '), input('Modelo: '),
-                                    input('Color: '), input('Tipo (auto/moto): ').strip().lower())
-                vehiculos.append(vehiculo)
+                clase = elegir_vehiculo()
+                placa = solicitar('Placa: ', lambda v: unico(
+                    v, vehiculos, 'placa', validar_placa, 'La placa ya está registrada'))
+                marca = solicitar('Marca: ', lambda v: texto(v, 'Marca', 40))
+                modelo = solicitar('Modelo: ', lambda v: texto(v, 'Modelo', 40))
+                color = solicitar('Color: ', lambda v: texto(v, 'Color', 40))
+                vehiculos.append(clase(placa, marca, modelo, color))
                 print('Vehículo registrado')
             elif opcion == '3':
                 print('Disponibles:', estacionamiento.contar_disponibles(datetime.now()))
@@ -58,15 +125,14 @@ def ejecutar():
                 ahora = datetime.now()
                 if opcion == '4':
                     registro = estacionamiento.registrar_ingreso(usuario, vehiculo, numero, ahora)
-                    print('Ingreso registrado. Número:', registro.codigo)
+                    print(estacionamiento.ticket_ingreso(registro))
                 else:
                     minutos = entero_positivo(input('Duración de la reserva en minutos (1 a 1440): '), 'Duración', 1440)
                     reserva = estacionamiento.reservar(usuario, vehiculo, numero, ahora,
                                                        ahora + timedelta(minutes=minutos))
                     print('Reserva registrada. Número:', reserva.codigo)
             elif opcion == '5':
-                minutos = estacionamiento.registrar_salida(entero_positivo(input('Número de registro: '), 'Registro'), datetime.now())
-                print('Salida registrada. Permanencia:', minutos, 'minutos')
+                cobrar(estacionamiento)
             elif opcion == '7':
                 estacionamiento.actualizar(datetime.now())
                 estacionamiento.cancelar_reserva(entero_positivo(input('Número de reserva: '), 'Reserva'))
@@ -97,6 +163,16 @@ def ejecutar():
                     raise ValueError('Responda s o n')
                 usuario.autorizado = respuesta == 's'
                 print('Autorización actualizada')
+            elif opcion == '12':
+                print('TARIFARIO EN SOLES POR HORA INICIADA')
+                for tipo, tarifa in estacionamiento.tarifario.tarifas:
+                    print(f'{tipo.capitalize()}: S/ {tarifa:.2f}')
+                print('Tarifas de ejemplo. Mínimo: una hora. Fracción: hora completa.')
+            elif opcion == '13':
+                if not estacionamiento.pagos:
+                    print('No hay pagos registrados')
+                for pago in estacionamiento.pagos:
+                    print(pago.comprobante())
             else:
                 print('Opción no válida')
         except (ValueError, OverflowError) as error:
