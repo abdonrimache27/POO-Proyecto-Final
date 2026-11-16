@@ -46,8 +46,8 @@ incorrecto o ya fue registrado. Conserva los datos previamente ingresados.
 Se validan también nombres, códigos, placas y campos obligatorios. En los campos
 que admiten reintentos puede escribir `/cancelar` para volver al menú.
 
-Se crean A01 y A02 para autos, M01 para motocicletas, T01 para mototaxis y C01
-para camionetas. Las reservas son inmediatas. No se permite un ingreso duplicado
+Se crean 20 plazas: A01–A05 para autos, M01–M05 para motocicletas,
+T01–T05 para mototaxis y C01–C05 para camionetas. Las reservas son inmediatas. No se permite un ingreso duplicado
 o incompatible. El pago confirmado libera la plaza; una cancelación no la libera.
 Los datos, tickets y pagos se conservan únicamente durante la sesión.
 
