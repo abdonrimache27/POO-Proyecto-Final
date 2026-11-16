@@ -31,14 +31,11 @@ class Operador {
   +codigo_empleado property
 }
 class UsuarioOperador {
-  -__autorizado
   -__codigo_empleado
-  -__codigo_usuario
   +__init__(nombre_completo, documento, codigo_usuario, codigo_empleado, autorizado)
   +describir_rol()
-  +autorizado property
   +codigo_empleado property
-  +codigo_usuario property
+  +mostrar_informacion()
 }
 class Vehiculo {
   -__color
@@ -166,3 +163,25 @@ Incidencia "0..*" --> "0..1" Espacio
 `principal.py` coordina el menú y usa los objetos; no define una clase adicional.
 Las colecciones públicas del estacionamiento se consultan como tuplas. Las relaciones históricas no permiten ocupaciones simultáneas de una plaza.
 UsuarioOperador representa el rol doble; el menú actual utiliza Usuario y Operador por separado.
+
+## Dependencias de validación
+
+```mermaid
+flowchart LR
+    principal.py --> personas.py
+    principal.py --> vehiculo.py
+    principal.py --> estacionamiento.py
+    principal.py --> validaciones.py
+    personas.py --> validaciones.py
+    vehiculo.py --> validaciones.py
+    eventos.py --> validaciones.py
+    estacionamiento.py --> eventos.py
+    test_validaciones.py --> principal.py
+    test_validaciones.py --> validaciones.py
+```
+
+`validaciones.py` contiene funciones, no una clase adicional. Valida DNI,
+nombres, códigos, placas, textos y números enteros positivos. El DNI se
+conserva como texto y admite ceros iniciales. El menú controla DNI duplicados
+y reservas de 1 a 1440 minutos. `UsuarioOperador` hereda la propiedad
+`autorizado` de `Usuario` y presenta la información de sus dos roles.
