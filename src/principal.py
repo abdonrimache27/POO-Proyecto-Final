@@ -79,21 +79,35 @@ def respuesta_si_no(valor):
 
 def ejecutar():
     estacionamiento = Estacionamiento('Estacionamiento UNSCH')
-    for numero, tipo in [('A01', 'auto'), ('A02', 'auto'), ('M01', 'motocicleta'),
-                         ('T01', 'mototaxi'), ('C01', 'camioneta')]:
-        estacionamiento.agregar_espacio(numero, 'Principal', tipo)
+    for prefijo, tipo in [('A', 'auto'), ('M', 'motocicleta'),
+                          ('T', 'mototaxi'), ('C', 'camioneta')]:
+        for numero in range(1, 6):
+            estacionamiento.agregar_espacio(
+                f'{prefijo}{numero:02d}', tipo.capitalize(), tipo)
     usuarios = []
     vehiculos = []
     operador = Operador('Operador de turno', '00000000', 'OP01')
     print(estacionamiento.nombre)
     operador.mostrar_informacion()
     while True:
+        print('\n' + '|' * 18 + ' MENÚ PRINCIPAL ' + '|' * 18)
         print('\n1. Registrar usuario\n2. Registrar vehículo\n3. Ver espacios'
               '\n4. Registrar ingreso\n5. Registrar salida\n6. Reservar espacio'
               '\n7. Cancelar reserva\n8. Registrar incidencia\n9. Ver registros'
               '\n10. Ver usuarios y vehículos\n11. Cambiar autorización'
               '\n12. Ver tarifario\n13. Ver comprobantes\n0. Salir')
+        print('─' * 52)
         opcion = input('Seleccione una opción: ').strip()
+        if opcion != '0':
+            titulos = {'1': 'REGISTRAR USUARIO', '2': 'REGISTRAR VEHÍCULO',
+                       '3': 'ESPACIOS DE ESTACIONAMIENTO', '4': 'TICKET DE INGRESO',
+                       '5': 'SALIDA Y COBRO', '6': 'RESERVAR ESPACIO',
+                       '7': 'CANCELAR RESERVA', '8': 'REGISTRAR INCIDENCIA',
+                       '9': 'REGISTROS', '10': 'USUARIOS Y VEHÍCULOS',
+                       '11': 'AUTORIZACIÓN', '12': 'TARIFARIO', '13': 'COMPROBANTES'}
+            print('\n' + '=' * 52)
+            print(titulos.get(opcion, 'OPCIÓN NO VÁLIDA').center(52))
+            print('=' * 52)
         try:
             if opcion == '0':
                 print('Sesión finalizada.'); break
@@ -115,9 +129,19 @@ def ejecutar():
                 vehiculos.append(clase(placa, marca, modelo, color))
                 print('Vehículo registrado')
             elif opcion == '3':
-                print('Disponibles:', estacionamiento.contar_disponibles(datetime.now()))
-                for espacio in estacionamiento.espacios:
-                    print(espacio.numero, espacio.tipo_permitido, espacio.estado)
+                disponibles = estacionamiento.contar_disponibles(datetime.now())
+                print(f'Total: {len(estacionamiento.espacios)} | Disponibles: {disponibles}')
+                print('-' * 52)
+                print(f'{"ESPACIO":<12}{"VEHÍCULO":<20}{"ESTADO":<20}')
+                print('-' * 52)
+                for tipo in ('auto', 'motocicleta', 'mototaxi', 'camioneta'):
+                    plazas = [e for e in estacionamiento.espacios if e.tipo_permitido == tipo]
+                    for espacio in plazas:
+                        print(f'{espacio.numero:<12}{espacio.tipo_permitido.capitalize():<20}'
+                              f'{espacio.estado.capitalize():<20}')
+                    libres = sum(e.esta_disponible() for e in plazas)
+                    print(f'Disponibles de {tipo}: {libres} / {len(plazas)}')
+                    print('-' * 52)
             elif opcion in ('4', '6'):
                 usuario = buscar(usuarios, 'codigo_usuario', validar_codigo(input('Código de usuario: ')))
                 vehiculo = buscar(vehiculos, 'placa', validar_placa(input('Placa: ')))
