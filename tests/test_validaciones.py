@@ -65,17 +65,16 @@ class ValidacionesTests(unittest.TestCase):
             usuario.autorizado = 'sí'
 
     def test_menu_rechaza_dni_y_duplicados(self):
-        entradas = ['1','U1','Ana Pérez','123456789012',
-                    '1','U1','Ana Pérez','01234567',
-                    '1','U2','Otra Persona','01234567',
-                    '2','abc-123','Marca','Modelo','azul','auto',
-                    '2','ABC123','letra','5','texto','0']
+        entradas = ['1','U1','Ana Pérez','123456789012','texto','01234567',
+                    '1','U2','Otra Persona','01234567','12345678',
+                    '2','3','abc-123','Marca','Modelo','azul',
+                    '2','3','ABC123','DEF456','Marca','Modelo','rojo','0']
         salida = StringIO()
         with patch('builtins.input', side_effect=entradas), redirect_stdout(salida):
             ejecutar()
         texto = salida.getvalue()
-        self.assertEqual(texto.count('Usuario registrado'), 1)
-        self.assertEqual(texto.count('Vehículo registrado'), 1)
+        self.assertEqual(texto.count('Usuario registrado'), 2)
+        self.assertEqual(texto.count('Vehículo registrado'), 2)
         self.assertIn('El DNI ya está registrado', texto)
         self.assertIn('La placa ya está registrada', texto)
         self.assertIn('Sesión finalizada', texto)
