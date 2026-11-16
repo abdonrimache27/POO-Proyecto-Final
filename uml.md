@@ -1,133 +1,168 @@
-# Modelo UML del trabajo final de POO
+# Modelo UML del sistema de estacionamiento
 
-Nombres del código en inglés. `#` indica uso interno por convención; `+`, acceso público.
-Los constructores se consultan en los archivos fuente. Las propiedades no duplican el estado.
+Los nombres corresponden al código en español. Los atributos con doble guion bajo se representan con visibilidad privada (−); las propiedades públicas controlan su consulta o modificación.
 
 ```mermaid
 classDiagram
-class Person {
-    <<abstract>>
-    +document
-    +full_name property
-    +describe_role()*
-    +display_info()
+class Persona {
+  <<abstract>>
+  -__documento
+  -__nombre_completo
+  +__init__(nombre_completo, documento)
+  +nombre_completo property
+  +describir_rol()
+  +mostrar_informacion()
+  +documento property
 }
-class User {
-    +user_code
-    +authorized property
-    +describe_role()
-    +display_info()
+class Usuario {
+  -__autorizado
+  -__codigo_usuario
+  +__init__(nombre_completo, documento, codigo_usuario, autorizado)
+  +autorizado property
+  +describir_rol()
+  +mostrar_informacion()
+  +codigo_usuario property
 }
-class Operator {
-    +employee_code
-    +describe_role()
-    +display_info()
+class Operador {
+  -__codigo_empleado
+  +__init__(nombre_completo, documento, codigo_empleado)
+  +describir_rol()
+  +mostrar_informacion()
+  +codigo_empleado property
 }
-class UserOperator {
-    +user_code
-    +employee_code
-    +authorized
-    +describe_role()
+class UsuarioOperador {
+  -__autorizado
+  -__codigo_empleado
+  -__codigo_usuario
+  +__init__(nombre_completo, documento, codigo_usuario, codigo_empleado, autorizado)
+  +describir_rol()
+  +autorizado property
+  +codigo_empleado property
+  +codigo_usuario property
 }
-class Vehicle {
-    #_plate
-    +brand
-    +model
-    +color
-    +plate property
-    +kind property
+class Vehiculo {
+  -__color
+  -__marca
+  -__modelo
+  -__placa
+  -__tipo
+  +__init__(placa, marca, modelo, color, tipo)
+  +placa property
+  +tipo property
+  +color property
+  +marca property
+  +modelo property
 }
-class ParkingRecord {
-    +code
-    +user
-    +vehicle
-    +space
-    +entered_at
-    #_exited_at
-    +exited_at property
-    +close(when)
-    +duration_minutes()
+class Registro {
+  -__codigo
+  -__entrada
+  -__espacio
+  -__salida
+  -__usuario
+  -__vehiculo
+  +__init__(codigo, usuario, vehiculo, espacio, entrada)
+  +salida property
+  +cerrar(momento)
+  +minutos_permanencia()
+  +codigo property
+  +entrada property
+  +espacio property
+  +usuario property
+  +vehiculo property
 }
-class Reservation {
-    +code
-    +user
-    +vehicle
-    +space
-    +start
-    +end
-    #_status
-    +status property
-    +is_valid(when)
-    +finish(status)
+class Reserva {
+  -__codigo
+  -__espacio
+  -__estado
+  -__fin
+  -__inicio
+  -__usuario
+  -__vehiculo
+  +__init__(codigo, usuario, vehiculo, espacio, inicio, fin)
+  +estado property
+  +es_valida(momento)
+  +finalizar(estado)
+  +codigo property
+  +espacio property
+  +fin property
+  +inicio property
+  +usuario property
+  +vehiculo property
 }
-class Incident {
-    +code
-    +when
-    +kind
-    +description
-    +user
-    +vehicle
-    +space
-    +detail()
+class Incidencia {
+  -__codigo
+  -__descripcion
+  -__espacio
+  -__momento
+  -__tipo
+  -__usuario
+  -__vehiculo
+  +__init__(codigo, momento, tipo, descripcion, usuario, vehiculo, espacio)
+  +detalle()
+  +codigo property
+  +descripcion property
+  +espacio property
+  +momento property
+  +tipo property
+  +usuario property
+  +vehiculo property
 }
-class ParkingSpace {
-    +number
-    +zone
-    +allowed_kind
-    #_state
-    +state property
-    +is_available()
-    +accepts(vehicle)
-    #_change_state(state)
+class Espacio {
+  -__estado
+  -__numero
+  -__tipo_permitido
+  -__zona
+  +__init__(numero, zona, tipo_permitido)
+  +estado property
+  +esta_disponible()
+  +admite(vehiculo)
+  #_cambiar_estado(estado)
+  +numero property
+  +tipo_permitido property
+  +zona property
 }
-class ParkingLot {
-    +name
-    #_spaces
-    #_records
-    #_reservations
-    #_incidents
-    +add_space(number, zone, allowed_kind)
-    #_find_space(number)
-    #_validate_access(user, vehicle, space)
-    +refresh(when)
-    +available_count(when)
-    +reserve(user, vehicle, number, start, end)
-    +cancel_reservation(code)
-    +check_in(user, vehicle, number, when)
-    +check_out(code, when)
-    +report_incident(when, kind, description, user, vehicle, number)
+class Estacionamiento {
+  -__espacios
+  -__incidencias
+  -__nombre
+  -__registros
+  -__reservas
+  +__init__(nombre)
+  +agregar_espacio(numero, zona, tipo_permitido)
+  #_buscar_espacio(numero)
+  #_validar_acceso(usuario, vehiculo, espacio)
+  +actualizar(momento)
+  +contar_disponibles(momento)
+  +reservar(usuario, vehiculo, numero, inicio, fin)
+  +cancelar_reserva(codigo)
+  +registrar_ingreso(usuario, vehiculo, numero, momento)
+  +registrar_salida(codigo, momento)
+  +registrar_incidencia(momento, tipo, descripcion, usuario, vehiculo, numero)
+  +nombre property
+  +espacios property
+  +registros property
+  +reservas property
+  +incidencias property
 }
-Person <|-- User
-Person <|-- Operator
-User <|-- UserOperator
-Operator <|-- UserOperator
-ParkingLot "1" *-- "0..*" ParkingSpace : crea
-ParkingLot "1" --> "0..*" ParkingRecord : registra
-ParkingLot "1" --> "0..*" Reservation : administra
-ParkingLot "1" --> "0..*" Incident : registra
-ParkingRecord "0..*" --> "1" User
-ParkingRecord "0..*" --> "1" Vehicle
-ParkingRecord "0..*" --> "1" ParkingSpace
-Reservation "0..*" --> "1" User
-Reservation "0..*" --> "1" Vehicle
-Reservation "0..*" --> "1" ParkingSpace
-Incident "0..*" --> "0..1" User
-Incident "0..*" --> "0..1" Vehicle
-Incident "0..*" --> "0..1" ParkingSpace
+Persona <|-- Usuario
+Persona <|-- Operador
+Usuario <|-- UsuarioOperador
+Operador <|-- UsuarioOperador
+Estacionamiento "1" *-- "0..*" Espacio : crea
+Estacionamiento "1" --> "0..*" Registro
+Estacionamiento "1" --> "0..*" Reserva
+Estacionamiento "1" --> "0..*" Incidencia
+Registro "0..*" --> "1" Usuario
+Registro "0..*" --> "1" Vehiculo
+Registro "0..*" --> "1" Espacio
+Reserva "0..*" --> "1" Usuario
+Reserva "0..*" --> "1" Vehiculo
+Reserva "0..*" --> "1" Espacio
+Incidencia "0..*" --> "0..1" Usuario
+Incidencia "0..*" --> "0..1" Vehiculo
+Incidencia "0..*" --> "0..1" Espacio
 ```
 
-## Correspondencia con el UML inicial
-
-| Original | Implementación |
-| --- | --- |
-| Usuario | User |
-| Vehiculo | Vehicle |
-| EspacioEstacionamiento | ParkingSpace |
-| RegistroEstacionamiento | ParkingRecord |
-| Reserva | Reservation |
-| Incidencia | Incident |
-
-Person, Operator, UserOperator y ParkingLot son ampliaciones del modelo.
-La composición de ParkingLot expresa pertenencia de los espacios al modelo; Python no garantiza destrucción inmediata si existen otras referencias.
-Los vínculos de registros, reservas e incidencias con personas, vehículos y espacios son asociaciones.
-No se añade una asociación de propiedad Usuario–Vehículo: una persona puede usar un vehículo prestado.
+`principal.py` coordina el menú y usa los objetos; no define una clase adicional.
+Las colecciones públicas del estacionamiento se consultan como tuplas. Las relaciones históricas no permiten ocupaciones simultáneas de una plaza.
+UsuarioOperador representa el rol doble; el menú actual utiliza Usuario y Operador por separado.
