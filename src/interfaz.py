@@ -243,11 +243,16 @@ class Aplicacion:
         usuarios = {f'{u.codigo_usuario} · {u.nombre_completo}': u for u in self.usuarios}
         vehiculos = {f'{v.placa} · {v.tipo}': v for v in self.vehiculos}
         espacios = {f'{e.numero} · {e.tipo_permitido} · {e.estado}': e for e in self.estacionamiento.espacios}
-        campos = [('Usuario', list(usuarios)), ('Vehículo', list(vehiculos)), ('Espacio', list(espacios))]
+        campos = [('Usuario', list(usuarios)), ('Vehículo', list(vehiculos)), ('Espacio', [])]
         if reserva:
             campos.append(('Duración en minutos', None))
         def guardar(f):
-            u, v, e = usuarios[f.valor('Usuario')], vehiculos[f.valor('Vehículo')], espacios[f.valor('Espacio')]
+            u, v = usuarios[f.valor('Usuario')], vehiculos[f.valor('Vehículo')]
+            elegidos = self.espacios_para(u, v, reserva)
+            e = espacios.get(f.valor('Espacio'))
+            if e is None or e not in elegidos:
+                actualizar_espacios()
+                raise ErrorCampo('Espacio', 'No hay un espacio válido seleccionado para este vehículo y usuario.')
             ahora = datetime.now()
             if reserva:
                 minutos = f.valor('Duración en minutos', lambda v: entero_positivo(v, 'Duración', 1440))
@@ -255,8 +260,37 @@ class Aplicacion:
                 return 'Reserva registrada', f'Reserva {r.codigo:06}\nPlaca: {v.placa}\nEspacio: {e.numero}\nVence: {r.fin:%d/%m/%Y %H:%M:%S}'
             r = self.estacionamiento.registrar_ingreso(u, v, e.numero, ahora)
             return 'Ticket de ingreso', self.estacionamiento.ticket_ingreso(r)
-        return Formulario(self, 'Nueva reserva' if reserva else 'Registrar ingreso', campos, guardar,
-                          'Seleccione un espacio compatible con el tipo de vehículo.')
+        f = Formulario(self, 'Nueva reserva' if reserva else 'Registrar ingreso', campos, guardar,
+                       'Los espacios se muestran según el vehículo seleccionado.')
+        def actualizar_espacios(_=None):
+            nonlocal espacios
+            u = usuarios[f.valor('Usuario')]
+            v = vehiculos[f.valor('Vehículo')]
+            permitidos = self.espacios_para(u, v, reserva)
+            espacios = {f'{e.numero} · {e.tipo_permitido} · {e.estado}': e for e in self.estacionamiento.espacios}
+            opciones = [etiqueta for etiqueta, espacio in espacios.items() if espacio in permitidos]
+            entrada = f.entradas['Espacio']
+            anterior = entrada.get()
+            entrada.configure(values=opciones, state='readonly' if opciones else 'disabled')
+            entrada.set(anterior if anterior in opciones else opciones[0] if opciones else '')
+            f.error.configure(text='' if opciones else 'No hay espacios disponibles para este vehículo y usuario.')
+        for campo in ('Usuario', 'Vehículo'):
+            f.entradas[campo].bind('<<ComboboxSelected>>', actualizar_espacios)
+        actualizar_espacios()
+        return f
+
+    def espacios_para(self, usuario, vehiculo, reserva=False):
+        ahora = datetime.now()
+        e = self.estacionamiento
+        e.actualizar(ahora)
+        if not usuario.autorizado or any(r.vehiculo.placa == vehiculo.placa and r.salida is None for r in e.registros):
+            return []
+        activa = next((r for r in e.reservas if r.estado == 'activa' and r.vehiculo.placa == vehiculo.placa), None)
+        if activa:
+            if reserva or activa.usuario is not usuario or not activa.es_valida(ahora):
+                return []
+            return [activa.espacio] if activa.espacio.admite(vehiculo) else []
+        return [espacio for espacio in e.espacios if espacio.admite(vehiculo) and espacio.esta_disponible()]
 
     def salida(self):
         identificador = self.seleccionado()
