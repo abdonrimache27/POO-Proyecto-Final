@@ -1,0 +1,119 @@
+"""Pruebas de los formularios reales, sin interacción manual."""
+import unittest
+from unittest.mock import patch
+try:
+    import tkinter as tk
+    from interfaz import Aplicacion
+except ImportError:
+    tk = None
+
+
+@unittest.skipIf(tk is None, 'Tkinter no está instalado')
+class InterfazTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            self.raiz = tk.Tk()
+        except tk.TclError:
+            self.skipTest('No hay una pantalla disponible para Tkinter')
+        self.raiz.withdraw()
+        self.app = Aplicacion(self.raiz)
+        self.raiz.update_idletasks()
+        self.documentos = []
+        self.app.documento = lambda *args: self.documentos.append(args)
+
+    def tearDown(self):
+        if hasattr(self, 'app'):
+            self.raiz.update_idletasks()
+            self.raiz.after_cancel(self.app.reloj)
+            self.raiz.destroy()
+
+    def completar(self, formulario, valores):
+        formulario.ventana.withdraw()
+        for campo, valor in valores.items():
+            entrada = formulario.entradas[campo]
+            if entrada.winfo_class() == 'TCombobox':
+                entrada.set(valor)
+            else:
+                entrada.delete(0, 'end')
+                entrada.insert(0, valor)
+
+    def confirmar(self, formulario):
+        # El botón invoca el mismo flujo que se utiliza en producción.
+        for hijo in formulario.ventana.winfo_children():
+            for boton in hijo.winfo_children():
+                if boton.winfo_class() == 'TButton' and boton.cget('text') == 'Confirmar':
+                    boton.invoke()
+                    return
+        self.fail('No se encontró el botón Confirmar')
+
+    def usuario(self):
+        f = self.app.nuevo_usuario()
+        self.completar(f, {'Código': 'U1', 'Nombre completo': 'Ana Pérez', 'DNI': '01234567'})
+        self.confirmar(f)
+
+    def vehiculo(self):
+        f = self.app.nuevo_vehiculo()
+        self.completar(f, {'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
+        self.confirmar(f)
+
+    def ingreso(self, reserva=False):
+        f = self.app.nuevo_movimiento(reserva)
+        datos = {'Espacio': 'A01 · auto · disponible'}
+        if reserva:
+            datos['Duración en minutos'] = '10'
+        self.completar(f, datos)
+        self.confirmar(f)
+
+    def test_dni_con_letras_preserva_formulario_y_admite_correccion(self):
+        f = self.app.nuevo_usuario()
+        self.completar(f, {'Código': 'U1', 'Nombre completo': 'Ana Pérez', 'DNI': 'abc'})
+        self.confirmar(f)
+        self.assertIn('solo admite números', f.error.cget('text'))
+        self.assertEqual(f.entradas['Nombre completo'].get(), 'Ana Pérez')
+        self.assertEqual(len(self.app.usuarios), 0)
+        self.completar(f, {'DNI': '01234567'})
+        self.confirmar(f)
+        self.assertEqual(self.app.usuarios[0].documento, '01234567')
+
+    def test_ingreso_cobro_insuficiente_y_pago_libera_espacio(self):
+        self.usuario()
+        self.vehiculo()
+        self.ingreso()
+        self.assertIn('TICKET DE INGRESO', self.documentos[-1][1])
+        self.app.seccion = 'Ingresos y salidas'
+        self.app.refrescar()
+        self.app.tabla_actual.selection_set('1')
+        f = self.app.salida()
+        self.completar(f, {'Efectivo recibido S/': '1'})
+        self.confirmar(f)
+        self.assertIn('no cubre', f.error.cget('text'))
+        self.assertEqual(self.app.estacionamiento.espacios[0].estado, 'ocupado')
+        self.completar(f, {'Efectivo recibido S/': '10'})
+        with patch('interfaz.messagebox.askyesno', return_value=True):
+            self.confirmar(f)
+        self.assertEqual(self.app.estacionamiento.espacios[0].estado, 'disponible')
+        self.assertEqual(self.app.estacionamiento.pagos[0].vuelto, 5)
+        self.assertIn('COMPROBANTE INTERNO', self.documentos[-1][1])
+
+    def test_reserva_y_cancelacion(self):
+        self.usuario()
+        self.vehiculo()
+        self.ingreso(True)
+        self.app.seccion = 'Reservas'
+        self.app.refrescar()
+        self.app.tabla_actual.selection_set('1')
+        with patch('interfaz.messagebox.askyesno', return_value=True):
+            self.app.cancelar_reserva()
+        self.assertEqual(self.app.estacionamiento.reservas[0].estado, 'cancelada')
+        self.assertEqual(self.app.estacionamiento.espacios[0].estado, 'disponible')
+
+    def test_todas_las_secciones_se_pueden_construir(self):
+        for seccion in self.app.SECCIONES:
+            with self.subTest(seccion=seccion):
+                self.app.seccion = seccion
+                self.app.refrescar()
+                self.raiz.update_idletasks()
+
+
+if __name__ == '__main__':
+    unittest.main()

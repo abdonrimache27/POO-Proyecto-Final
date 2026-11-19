@@ -4,10 +4,19 @@ from contextlib import redirect_stdout
 from io import StringIO
 from personas import Usuario, UsuarioOperador
 from vehiculo import Vehiculo
-from validaciones import entero_positivo
+from validaciones import entero_positivo, dni
 from principal import ejecutar
 
 class ValidacionesTests(unittest.TestCase):
+    def test_mensajes_del_dni_segun_el_error(self):
+        casos = [('', 'Ingrese el DNI'), ('   ', 'Ingrese el DNI'),
+                 ('a', 'solo admite números'), ('1234abcd', 'solo admite números'),
+                 ('12345678901a', 'solo admite números'),
+                 ('1234567', 'incompleto'), ('123456789012', 'demasiados dígitos')]
+        for valor, mensaje in casos:
+            with self.subTest(valor=valor), self.assertRaisesRegex(ValueError, mensaje):
+                dni(valor)
+
     def test_dni_invalido(self):
         for dni in ['123456789012', '1234567', 'abcdefgh', '1234abcd', '', ' 12345678', '12345678 ', '１２３４５６７８', 12345678]:
             with self.subTest(dni=dni), self.assertRaises(ValueError):
