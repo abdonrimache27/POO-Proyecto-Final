@@ -114,6 +114,53 @@ class InterfazTests(unittest.TestCase):
                 self.app.refrescar()
                 self.raiz.update_idletasks()
 
+    def test_espacios_filtrados_al_cambiar_vehiculo(self):
+        from vehiculo import Motocicleta
+        self.usuario()
+        self.vehiculo()
+        self.app.vehiculos.append(Motocicleta('MOT123', 'Honda', 'Modelo', 'Rojo'))
+        f = self.app.nuevo_movimiento()
+        f.ventana.withdraw()
+        f.entradas['Vehículo'].set('MOT123 · motocicleta')
+        f.entradas['Vehículo'].event_generate('<<ComboboxSelected>>')
+        self.raiz.update()
+        opciones = f.entradas['Espacio'].cget('values')
+        self.assertEqual(len(opciones), 5)
+        self.assertTrue(all(str(o).startswith('M0') for o in opciones))
+        self.assertTrue(f.entradas['Espacio'].get().startswith('M01'))
+        self.confirmar(f)
+        self.assertEqual(self.app.estacionamiento.registros[0].espacio.numero, 'M01')
+
+    def test_no_ofrece_ocupados_y_respeta_reserva_propia(self):
+        from personas import Usuario
+        from datetime import datetime, timedelta
+        self.usuario()
+        self.vehiculo()
+        u, v = self.app.usuarios[0], self.app.vehiculos[0]
+        ahora = datetime.now()
+        self.app.estacionamiento.reservar(u, v, 'A02', ahora, ahora+timedelta(minutes=10))
+        self.assertEqual([e.numero for e in self.app.espacios_para(u, v)], ['A02'])
+        self.assertEqual(self.app.espacios_para(u, v, True), [])
+        otro = Usuario('Otra Persona', '12345678', 'U2')
+        self.assertEqual(self.app.espacios_para(otro, v), [])
+        self.app.estacionamiento.registrar_ingreso(u, v, 'A02', datetime.now())
+        self.assertEqual(self.app.espacios_para(u, v), [])
+
+    def test_sin_cupos_no_confirma_ingreso(self):
+        from vehiculo import Auto
+        from datetime import datetime
+        self.usuario()
+        self.vehiculo()
+        for n in range(1, 6):
+            v = Auto(f'AAA{n:03}', 'Marca', 'Modelo', 'Azul')
+            self.app.estacionamiento.registrar_ingreso(self.app.usuarios[0], v, f'A{n:02}', datetime.now())
+        f = self.app.nuevo_movimiento()
+        f.ventana.withdraw()
+        self.assertEqual(f.entradas['Espacio'].get(), '')
+        self.assertIn('No hay espacios', f.error.cget('text'))
+        self.confirmar(f)
+        self.assertEqual(len(self.app.estacionamiento.registros), 5)
+
 
 if __name__ == '__main__':
     unittest.main()
