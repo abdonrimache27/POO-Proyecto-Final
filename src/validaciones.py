@@ -19,8 +19,16 @@ def nombre(valor):
 
 
 def dni(valor):
-    if not isinstance(valor, str) or re.fullmatch(r"[0-9]{8}", valor) is None:
-        raise ValueError("El DNI debe contener exactamente 8 dígitos, sin letras ni espacios")
+    if not isinstance(valor, str):
+        raise ValueError("Ingrese el DNI como texto usando solo números")
+    if not valor or not valor.strip():
+        raise ValueError("Ingrese el DNI")
+    if re.fullmatch(r"[0-9]+", valor) is None:
+        raise ValueError("El DNI solo admite números; no ingrese letras, espacios ni símbolos")
+    if len(valor) < 8:
+        raise ValueError("El DNI está incompleto: debe tener 8 dígitos")
+    if len(valor) > 8:
+        raise ValueError("El DNI tiene demasiados dígitos: debe tener 8")
     return valor
 
 
