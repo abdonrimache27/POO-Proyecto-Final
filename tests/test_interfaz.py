@@ -1,5 +1,7 @@
 """Pruebas de los formularios reales, sin interacción manual."""
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 try:
     import tkinter as tk
@@ -16,7 +18,8 @@ class InterfazTests(unittest.TestCase):
         except tk.TclError:
             self.skipTest('No hay una pantalla disponible para Tkinter')
         self.raiz.withdraw()
-        self.app = Aplicacion(self.raiz)
+        self.temporal = tempfile.TemporaryDirectory()
+        self.app = Aplicacion(self.raiz, Path(self.temporal.name) / 'datos.json')
         self.raiz.update_idletasks()
         self.documentos = []
         self.app.documento = lambda *args: self.documentos.append(args)
@@ -26,6 +29,7 @@ class InterfazTests(unittest.TestCase):
             self.raiz.update_idletasks()
             self.raiz.after_cancel(self.app.reloj)
             self.raiz.destroy()
+            self.temporal.cleanup()
 
     def completar(self, formulario, valores):
         formulario.ventana.withdraw()

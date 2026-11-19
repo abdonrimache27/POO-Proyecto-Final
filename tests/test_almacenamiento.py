@@ -1,0 +1,72 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from datetime import datetime, timedelta
+from unittest.mock import patch
+from almacenamiento import Almacenamiento
+from estacionamiento import Estacionamiento
+from personas import Usuario
+from vehiculo import Auto, Motocicleta
+
+
+class AlmacenamientoTests(unittest.TestCase):
+    def setUp(self):
+        self.temporal = tempfile.TemporaryDirectory()
+        self.ruta = Path(self.temporal.name) / 'datos' / 'estacionamiento.json'
+        self.almacen = Almacenamiento(self.ruta)
+        self.usuario = Usuario('Ana Pérez', '01234567', 'U1')
+        self.auto = Auto('ABC123', 'Marca', 'Modelo', 'Azul')
+        self.moto = Motocicleta('MOT123', 'Honda', 'Modelo', 'Rojo')
+        self.e = Estacionamiento('Prueba')
+        self.e.agregar_espacio('A01', 'Autos', 'auto')
+        self.e.agregar_espacio('M01', 'Motos', 'motocicleta')
+
+    def tearDown(self):
+        self.temporal.cleanup()
+
+    def guardar(self):
+        self.almacen.guardar(self.e, [self.usuario], [self.auto, self.moto])
+
+    def test_reabrir_recupera_datos_referencias_tarifa_y_cobro(self):
+        ahora = datetime.now()
+        r = self.e.registrar_ingreso(self.usuario, self.auto, 'A01', ahora)
+        self.e.tarifario.actualizar('auto', '9')
+        self.e.reservar(self.usuario, self.moto, 'M01', ahora, ahora+timedelta(minutes=10))
+        self.e.registrar_incidencia(ahora, 'Observación', 'Descripción', self.usuario, self.auto, 'A01')
+        self.usuario.autorizado = False
+        self.guardar()
+        e, usuarios, vehiculos = self.almacen.cargar()
+        self.assertEqual(usuarios[0].documento, '01234567')
+        self.assertFalse(usuarios[0].autorizado)
+        self.assertIs(e.registros[0].usuario, usuarios[0])
+        self.assertIs(e.registros[0].vehiculo, vehiculos[0])
+        self.assertEqual(e.espacios[0].estado, 'ocupado')
+        self.assertEqual(e.espacios[1].estado, 'reservado')
+        self.assertEqual(e.incidencias[0].descripcion, 'Descripción')
+        c = e.cotizar_salida(r.codigo, ahora+timedelta(minutes=30))
+        self.assertEqual(c.total, 5)
+        pago = e.cobrar_salida(c, 'efectivo', '10')
+        self.almacen.guardar(e, usuarios, vehiculos)
+        e, _, _ = self.almacen.cargar()
+        self.assertEqual(e.pagos[0].comprobante(), pago.comprobante())
+        self.assertEqual(e.espacios[0].estado, 'disponible')
+        self.assertIsNotNone(e.registros[0].salida)
+
+    def test_archivo_inexistente_y_archivo_danado(self):
+        self.assertIsNone(self.almacen.cargar())
+        self.ruta.parent.mkdir()
+        self.ruta.write_text('{incompleto', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'se conserva sin cambios'):
+            self.almacen.cargar()
+        self.assertEqual(self.ruta.read_text(), '{incompleto')
+
+    def test_error_de_escritura_conserva_archivo_anterior(self):
+        self.guardar()
+        original = self.ruta.read_bytes()
+        self.usuario.nombre_completo = 'Otro Nombre'
+        with patch('almacenamiento.os.replace', side_effect=OSError('Sin espacio')):
+            with self.assertRaises(OSError):
+                self.guardar()
+        self.assertEqual(self.ruta.read_bytes(), original)
+        self.assertEqual(list(self.ruta.parent.glob('*.tmp')), [])
