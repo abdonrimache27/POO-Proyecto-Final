@@ -10,6 +10,7 @@ from personas import Usuario
 from vehiculo import Motocicleta, Mototaxi, Auto, Camioneta
 from cobros import Pago, importe
 from validaciones import codigo, nombre, dni, placa, texto, entero_positivo
+from almacenamiento import Almacenamiento
 
 
 class ErrorCampo(ValueError):
@@ -84,7 +85,7 @@ class Aplicacion:
     TIPOS = {'Motocicleta': Motocicleta, 'Mototaxi': Mototaxi,
              'Auto': Auto, 'Camioneta': Camioneta}
 
-    def __init__(self, raiz):
+    def __init__(self, raiz, ruta_datos=None):
         self.raiz = raiz
         self.estacionamiento = Estacionamiento('Estacionamiento UNSCH')
         for prefijo, tipo in [('A', 'auto'), ('M', 'motocicleta'),
@@ -93,6 +94,11 @@ class Aplicacion:
                 self.estacionamiento.agregar_espacio(f'{prefijo}{n:02}', tipo.capitalize(), tipo)
         self.usuarios = []
         self.vehiculos = []
+        self.almacenamiento = Almacenamiento(ruta_datos if ruta_datos is not None else
+                                             Path(__file__).resolve().parents[1] / 'datos' / 'estacionamiento.json')
+        guardados = self.almacenamiento.cargar()
+        if guardados is not None:
+            self.estacionamiento, self.usuarios, self.vehiculos = guardados
         self.seccion = 'Resumen'
         self.panel = None
         raiz.title('Estaciona | Trabajo final de POO')
@@ -121,9 +127,18 @@ class Aplicacion:
         self.reloj = self.raiz.after(1000, self.actualizar)
 
     def cerrar(self):
-        if messagebox.askyesno('Cerrar sistema', 'Los datos de esta sesión se perderán al cerrar. ¿Desea salir?', parent=self.raiz):
+        if self.guardar_datos():
             self.raiz.after_cancel(self.reloj)
             self.raiz.destroy()
+
+    def guardar_datos(self):
+        try:
+            self.almacenamiento.guardar(self.estacionamiento, self.usuarios, self.vehiculos)
+            return True
+        except OSError as error:
+            messagebox.showerror('No se pudieron guardar los datos',
+                f'Los cambios siguen en esta ventana. No cierre el programa hasta resolver el problema.\n{error}', parent=self.raiz)
+            return False
 
     def pulsar(self, evento):
         if evento.x < 220:
@@ -157,6 +172,7 @@ class Aplicacion:
 
     def refrescar(self):
         self.estacionamiento.actualizar(datetime.now())
+        self.guardar_datos()
         if self.panel:
             self.panel.destroy()
             self.panel = None
@@ -393,7 +409,14 @@ class Aplicacion:
 
 def ejecutar():
     raiz = tk.Tk()
-    Aplicacion(raiz)
+    raiz.withdraw()
+    try:
+        Aplicacion(raiz)
+    except (OSError, ValueError) as error:
+        messagebox.showerror('No se pudo abrir el sistema', str(error), parent=raiz)
+        raiz.destroy()
+        return
+    raiz.deiconify()
     raiz.mainloop()
 
 

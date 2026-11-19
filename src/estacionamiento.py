@@ -217,3 +217,62 @@ class Estacionamiento:
                 f"Ingreso: {registro.entrada:%d/%m/%Y %H:%M:%S}\n"
                 f"Tarifa: S/ {tarifa:.2f} por hora iniciada\n"
                 "Conserve el número de ticket para la salida.")
+
+    def exportar(self):
+        """Representación de los datos sin exponer los atributos privados."""
+        def referencias(objeto):
+            return {'usuario': objeto.usuario.codigo_usuario if objeto.usuario else None,
+                    'vehiculo': objeto.vehiculo.placa if objeto.vehiculo else None,
+                    'espacio': objeto.espacio.numero if objeto.espacio else None}
+        return {
+            'nombre': self.nombre,
+            'espacios': [{'numero': e.numero, 'zona': e.zona, 'tipo': e.tipo_permitido} for e in self.espacios],
+            'tarifas': {tipo: str(valor) for tipo, valor in self.tarifario.tarifas},
+            'registros': [dict(referencias(r), codigo=r.codigo, entrada=r.entrada.isoformat(),
+                              salida=r.salida.isoformat() if r.salida else None,
+                              tarifa=str(self.__tarifas_ingreso[r.codigo])) for r in self.registros],
+            'reservas': [dict(referencias(r), codigo=r.codigo, inicio=r.inicio.isoformat(),
+                             fin=r.fin.isoformat(), estado=r.estado) for r in self.reservas],
+            'incidencias': [dict(referencias(i), codigo=i.codigo, momento=i.momento.isoformat(),
+                                tipo=i.tipo, descripcion=i.descripcion) for i in self.incidencias],
+            'pagos': [{'numero': p.numero, 'registro': p.cotizacion.registro.codigo,
+                       'salida': p.cotizacion.salida.isoformat(), 'tarifa': str(p.cotizacion.tarifa),
+                       'medio': p.medio, 'recibido': str(p.total+p.vuelto),
+                       'referencia': p.referencia} for p in self.pagos]}
+
+    @classmethod
+    def restaurar(cls, datos, usuarios, vehiculos):
+        from datetime import datetime
+        estacionamiento = cls(datos['nombre'])
+        for e in datos['espacios']:
+            estacionamiento.agregar_espacio(e['numero'], e['zona'], e['tipo'])
+        espacios = {e.numero: e for e in estacionamiento.espacios}
+        def referencias(fila):
+            return (usuarios[fila['usuario']] if fila['usuario'] else None,
+                    vehiculos[fila['vehiculo']] if fila['vehiculo'] else None,
+                    espacios[fila['espacio']] if fila['espacio'] else None)
+        for tipo, tarifa in datos['tarifas'].items():
+            estacionamiento.tarifario.actualizar(tipo, tarifa)
+        for fila in datos['reservas']:
+            r = Reserva(fila['codigo'], *referencias(fila), datetime.fromisoformat(fila['inicio']), datetime.fromisoformat(fila['fin']))
+            if fila['estado'] != 'activa':
+                r.finalizar(fila['estado'])
+            else:
+                r.espacio._cambiar_estado('reservado')
+            estacionamiento.__reservas.append(r)
+        for fila in datos['registros']:
+            r = Registro(fila['codigo'], *referencias(fila), datetime.fromisoformat(fila['entrada']))
+            if fila['salida']:
+                r.cerrar(datetime.fromisoformat(fila['salida']))
+            else:
+                r.espacio._cambiar_estado('ocupado')
+            estacionamiento.__registros.append(r)
+            estacionamiento.__tarifas_ingreso[r.codigo] = estacionamiento.tarifario.tarifa(r.vehiculo.tipo) if 'tarifa' not in fila else Cotizacion(r, r.entrada, fila['tarifa']).tarifa
+        registros = {r.codigo: r for r in estacionamiento.registros}
+        for fila in datos['incidencias']:
+            estacionamiento.__incidencias.append(Incidencia(fila['codigo'], datetime.fromisoformat(fila['momento']),
+                         fila['tipo'], fila['descripcion'], *referencias(fila)))
+        for fila in datos['pagos']:
+            cotizacion = Cotizacion(registros[fila['registro']], datetime.fromisoformat(fila['salida']), fila['tarifa'])
+            estacionamiento.__pagos.append(Pago(fila['numero'], cotizacion, fila['medio'], fila['recibido'], fila['referencia']))
+        return estacionamiento
