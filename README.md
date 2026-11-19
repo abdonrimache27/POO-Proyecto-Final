@@ -1,19 +1,19 @@
 # Trabajo final de POO
 
-Sistema de estacionamiento por consola. Ejecutar desde esta carpeta:
+Sistema de estacionamiento con interfaz gráfica Tkinter. Ejecutar desde esta carpeta:
 
 ```powershell
-python src/principal.py
+python src/interfaz.py
 ```
 
 Requiere Python 3.10 o superior, sin paquetes externos. En Windows también
-puede utilizarse `py src/principal.py`.
+puede utilizarse `py src/interfaz.py`.
 
 Registre un usuario y un vehículo; consulte las plazas y registre el ingreso.
 El programa genera un ticket con número, placa, tipo, plaza, hora de ingreso
 y tarifa. Para la salida ingrese el número del ticket, revise el importe,
 elija el medio de pago y confirme. El comprobante se muestra en pantalla y
-puede consultarse nuevamente en la opción 13 durante la sesión.
+puede consultarse nuevamente en la sección Comprobantes durante la sesión.
 
 ## Tarifario de ejemplo
 
@@ -43,8 +43,8 @@ ni se conecta a bancos o billeteras. El comprobante es interno, sin valor tribut
 
 El formulario pide únicamente DNI y vuelve a solicitarlo si el formato es
 incorrecto o ya fue registrado. Conserva los datos previamente ingresados.
-Se validan también nombres, códigos, placas y campos obligatorios. En los campos
-que admiten reintentos puede escribir `/cancelar` para volver al menú.
+Se validan también nombres, códigos, placas y campos obligatorios.
+El botón Cancelar cierra el formulario sin registrar la operación.
 
 Se crean 20 plazas: A01–A05 para autos, M01–M05 para motocicletas,
 T01–T05 para mototaxis y C01–C05 para camionetas. Las reservas son inmediatas. No se permite un ingreso duplicado
@@ -60,6 +60,8 @@ Los datos, tickets y pagos se conservan únicamente durante la sesión.
 - `cobros.py`: Tarifario, Cotizacion y Pago.
 - `validaciones.py`: comprobaciones de entrada.
 - `principal.py`: menú.
+- `interfaz.py`: aplicación gráfica y formularios Tkinter.
+- `diseno.py`: diseño y colores del panel.
 
 ## Pruebas
 
@@ -68,8 +70,38 @@ $env:PYTHONPATH="src"
 python -m unittest discover -s tests -v
 ```
 
-Se incluyen 28 pruebas en test_sistema.py, test_validaciones.py y test_cobros.py.
+Se incluyen pruebas de las clases, validaciones, cobros y formularios gráficos.
+Las pruebas gráficas requieren Tkinter y una pantalla disponible; en entornos
+sin pantalla se omiten automáticamente.
 El Word y el UML publicados previamente requieren sincronización con esta
 ampliación de tarifas y pagos.
 
 En Linux/macOS: `PYTHONPATH=src python3 -m unittest discover -s tests -v`.
+
+
+## Interfaz gráfica con Tkinter
+
+Desde la carpeta principal del proyecto:
+
+```bash
+python src/interfaz.py
+```
+
+En Windows también puede utilizar `py src/interfaz.py`. Se requiere Python 3
+con Tkinter (incluido en el instalador habitual de Python para Windows).
+La interfaz no requiere instalar paquetes adicionales.
+
+El panel muestra 20 espacios, cinco por tipo de vehículo, con sus estados en
+tiempo real. Las secciones permiten registrar usuarios y vehículos, emitir
+tickets de ingreso, cobrar y registrar salidas, reservar o cancelar espacios,
+registrar incidencias, consultar tarifas y guardar tickets y comprobantes en
+archivos de texto. Para cobrar, seleccione un registro de ingreso en la tabla.
+Los formularios conservan los datos cuando hay errores de validación.
+
+Los datos se mantienen durante la sesión y se pierden al cerrar. Los pagos
+digitales se registran después de la verificación manual del operador; no hay
+conexión con entidades financieras. Los comprobantes son internos y sin valor
+tributario. Los informes y diagramas anteriores están pendientes de actualizar
+para reflejar la interfaz gráfica.
+
+La versión de consola sigue disponible con `python src/principal.py`.
