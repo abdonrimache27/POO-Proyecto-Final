@@ -49,7 +49,7 @@ El botón Cancelar cierra el formulario sin registrar la operación.
 Se crean 20 plazas: A01–A05 para autos, M01–M05 para motocicletas,
 T01–T05 para mototaxis y C01–C05 para camionetas. Las reservas son inmediatas. No se permite un ingreso duplicado
 o incompatible. El pago confirmado libera la plaza; una cancelación no la libera.
-Los datos, tickets y pagos se conservan únicamente durante la sesión.
+La interfaz guarda automáticamente los datos, tickets y pagos en un archivo local.
 
 ## Archivos principales
 
@@ -98,10 +98,23 @@ registrar incidencias, consultar tarifas y guardar tickets y comprobantes en
 archivos de texto. Para cobrar, seleccione un registro de ingreso en la tabla.
 Los formularios conservan los datos cuando hay errores de validación.
 
-Los datos se mantienen durante la sesión y se pierden al cerrar. Los pagos
+Los datos se guardan automáticamente y se recuperan al abrir el programa. Los pagos
 digitales se registran después de la verificación manual del operador; no hay
 conexión con entidades financieras. Los comprobantes son internos y sin valor
 tributario. Los informes y diagramas anteriores están pendientes de actualizar
 para reflejar la interfaz gráfica.
 
 La versión de consola sigue disponible con `python src/principal.py`.
+
+## Guardado automático
+
+La interfaz almacena usuarios, vehículos, autorizaciones, espacios, ingresos,
+reservas, incidencias, tarifas y comprobantes en `datos/estacionamiento.json`.
+La carpeta se crea automáticamente junto a `src`, independientemente de la
+carpeta desde la cual se ejecute Python. No se necesitan paquetes adicionales.
+La versión de consola conserva su funcionamiento en memoria.
+
+Conserve la carpeta `datos` al actualizar o trasladar el proyecto; puede copiarla
+con el programa cerrado para hacer un respaldo. El archivo es local y no se
+publica en GitHub. Si no se puede guardar, la aplicación muestra el error; si
+el archivo no se puede leer al iniciar, lo conserva y detiene la apertura.
