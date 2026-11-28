@@ -1,3 +1,5 @@
+import tempfile
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 from contextlib import redirect_stdout
@@ -79,8 +81,8 @@ class ValidacionesTests(unittest.TestCase):
                     '2','3','abc-123','Marca','Modelo','azul',
                     '2','3','ABC123','DEF456','Marca','Modelo','rojo','0']
         salida = StringIO()
-        with patch('builtins.input', side_effect=entradas), redirect_stdout(salida):
-            ejecutar()
+        with tempfile.TemporaryDirectory() as carpeta, patch('builtins.input', side_effect=entradas), redirect_stdout(salida):
+            ejecutar(Path(carpeta) / 'datos.json')
         texto = salida.getvalue()
         self.assertEqual(texto.count('Usuario registrado'), 2)
         self.assertEqual(texto.count('Vehículo registrado'), 2)

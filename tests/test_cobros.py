@@ -1,3 +1,5 @@
+import tempfile
+from pathlib import Path
 import unittest
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -82,7 +84,8 @@ class CobrosTests(unittest.TestCase):
                   '2','3','ABC123','Marca','Modelo','azul',
                   '4','U1','ABC123','A01','5','1','1','0','20','s','13','0']
         salida=StringIO()
-        with patch('builtins.input',side_effect=entradas),redirect_stdout(salida):ejecutar()
+        with tempfile.TemporaryDirectory() as carpeta, patch('builtins.input',side_effect=entradas),redirect_stdout(salida):
+            ejecutar(Path(carpeta) / 'datos.json')
         self.assertIn('TICKET DE INGRESO',salida.getvalue())
         self.assertIn('COMPROBANTE INTERNO',salida.getvalue())
         self.assertIn('TOTAL A PAGAR: S/ 5.00',salida.getvalue())
@@ -91,7 +94,8 @@ class CobrosTests(unittest.TestCase):
         entradas=['1','U1','Ana Pérez','01234567','2','3','ABC123','Marca','Modelo','azul',
                   '4','U1','ABC123','A01','5','1','1','20','n','9','0']
         salida=StringIO()
-        with patch('builtins.input',side_effect=entradas),redirect_stdout(salida):ejecutar()
+        with tempfile.TemporaryDirectory() as carpeta, patch('builtins.input',side_effect=entradas),redirect_stdout(salida):
+            ejecutar(Path(carpeta) / 'datos.json')
         self.assertIn('El vehículo continúa dentro',salida.getvalue())
         self.assertNotIn('COMPROBANTE INTERNO',salida.getvalue())
 

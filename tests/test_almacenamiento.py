@@ -70,3 +70,48 @@ class AlmacenamientoTests(unittest.TestCase):
                 self.guardar()
         self.assertEqual(self.ruta.read_bytes(), original)
         self.assertEqual(list(self.ruta.parent.glob('*.tmp')), [])
+
+    def test_duplicados_no_sobrescriben_archivo(self):
+        self.guardar()
+        datos = json.loads(self.ruta.read_text(encoding='utf-8'))
+        datos['usuarios'].append(datos['usuarios'][0])
+        self.ruta.write_text(json.dumps(datos), encoding='utf-8')
+        original = self.ruta.read_bytes()
+        from errores import ArchivoDatosInvalido
+        with self.assertRaises(ArchivoDatosInvalido) as contexto:
+            self.almacen.cargar()
+        self.assertIsNotNone(contexto.exception.__cause__)
+        self.assertEqual(self.ruta.read_bytes(), original)
+
+    def test_cuatro_tipos_conservan_clase_y_atributos(self):
+        from vehiculo import Vehiculo, Auto, Motocicleta, Mototaxi, Camioneta
+        for clase in (Auto, Motocicleta, Mototaxi, Camioneta):
+            original = clase('XYZ123', 'Marca', 'Modelo', 'Azul')
+            copia = Vehiculo.desde_diccionario(original.a_diccionario())
+            self.assertIs(type(copia), clase)
+            self.assertEqual(copia.a_diccionario(), original.a_diccionario())
+
+    def test_consola_guarda_y_recupera_usuario(self):
+        from principal import ejecutar
+        from contextlib import redirect_stdout
+        from io import StringIO
+        entradas = ['1', 'U1', 'Ana Pérez', '01234567', '0']
+        with patch('builtins.input', side_effect=entradas), redirect_stdout(StringIO()):
+            ejecutar(self.ruta)
+        salida = StringIO()
+        with patch('builtins.input', side_effect=['10', '0']), redirect_stdout(salida):
+            ejecutar(self.ruta)
+        self.assertIn('Ana Pérez', salida.getvalue())
+        e, usuarios, vehiculos = self.almacen.cargar()
+        self.assertEqual(len(usuarios), 1)
+        self.assertEqual(len(e.espacios), 20)
+
+    def test_errores_de_dominio(self):
+        from errores import VehiculoYaIngresado, EspacioNoDisponible
+        ahora = datetime.now()
+        self.e.registrar_ingreso(self.usuario, self.auto, 'A01', ahora)
+        with self.assertRaises(VehiculoYaIngresado):
+            self.e.registrar_ingreso(self.usuario, self.auto, 'A01', ahora)
+        otro = Auto('DEF456', 'Marca', 'Modelo', 'Gris')
+        with self.assertRaises(EspacioNoDisponible):
+            self.e.registrar_ingreso(self.usuario, otro, 'A01', ahora)
