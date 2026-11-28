@@ -1,3 +1,4 @@
+from errores import EspacioNoDisponible, VehiculoYaIngresado
 from cobros import Tarifario, Cotizacion, Pago
 """Administración de espacios y operaciones."""
 from eventos import Registro, Reserva, Incidencia
@@ -74,7 +75,7 @@ class Estacionamiento:
         for record in self.__registros:
             if (record.vehiculo.placa == vehiculo.placa
                     and record.salida is None):
-                raise ValueError("El vehículo ya está dentro")
+                raise VehiculoYaIngresado("El vehículo ya está dentro")
 
     def actualizar(self, momento):
         """Libera reservas vencidas al consultar u operar."""
@@ -94,7 +95,7 @@ class Estacionamiento:
         espacio = self._buscar_espacio(numero)
         self._validar_acceso(usuario, vehiculo, espacio)
         if not espacio.esta_disponible():
-            raise ValueError("Espacio no disponible")
+            raise EspacioNoDisponible("Espacio no disponible")
         for booking in self.__reservas:
             if (booking.estado == "activa"
                     and booking.vehiculo.placa == vehiculo.placa):
@@ -129,9 +130,9 @@ class Estacionamiento:
                     raise ValueError("Existe una reserva incompatible")
                 matching = booking
         if espacio.estado == "ocupado":
-            raise ValueError("Espacio ocupado")
+            raise EspacioNoDisponible("Espacio ocupado")
         if espacio.estado == "reservado" and matching is None:
-            raise ValueError("Espacio reservado")
+            raise EspacioNoDisponible("Espacio reservado")
         codigo = len(self.__registros) + 1
         record = Registro(codigo, usuario, vehiculo, espacio, momento)
         if matching is not None:

@@ -41,6 +41,18 @@ class Vehiculo:
     def modelo(self):
         return self.__modelo
 
+    def a_diccionario(self) -> dict:
+        return {"tipo": self.tipo, "placa": self.placa, "marca": self.marca,
+                "modelo": self.modelo, "color": self.color}
+
+    @classmethod
+    def desde_diccionario(cls, datos: dict):
+        clases = {clase.TIPO: clase for clase in (Motocicleta, Mototaxi, Auto, Camioneta)}
+        clase = clases[datos["tipo"]] if cls is Vehiculo else cls
+        if datos["tipo"] != clase.TIPO:
+            raise ValueError("El tipo guardado no corresponde al vehículo")
+        return clase(datos["placa"], datos["marca"], datos["modelo"], datos["color"])
+
 
 class Motocicleta(Vehiculo):
     TIPO = "motocicleta"

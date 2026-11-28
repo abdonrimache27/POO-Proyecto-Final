@@ -1,10 +1,10 @@
+from almacenamiento import Almacenamiento
 from validaciones import codigo as validar_codigo, placa as validar_placa, entero_positivo
 from datetime import datetime, timedelta
 from personas import Usuario, Operador
 from vehiculo import Motocicleta, Mototaxi, Auto, Camioneta
 from validaciones import dni, nombre, texto
 from cobros import Pago, importe
-from estacionamiento import Estacionamiento
 
 
 def buscar(coleccion, atributo, valor):
@@ -77,19 +77,26 @@ def respuesta_si_no(valor):
     return valor == 's'
 
 
-def ejecutar():
-    estacionamiento = Estacionamiento('Estacionamiento UNSCH')
-    for prefijo, tipo in [('A', 'auto'), ('M', 'motocicleta'),
-                          ('T', 'mototaxi'), ('C', 'camioneta')]:
-        for numero in range(1, 6):
-            estacionamiento.agregar_espacio(
-                f'{prefijo}{numero:02d}', tipo.capitalize(), tipo)
-    usuarios = []
-    vehiculos = []
+def ejecutar(ruta_datos=None):
+    almacen = Almacenamiento(ruta_datos)
+    estacionamiento, usuarios, vehiculos = almacen.iniciar()
+    try:
+        menu(estacionamiento, usuarios, vehiculos, almacen)
+    finally:
+        almacen.guardar(estacionamiento, usuarios, vehiculos)
+
+
+def menu(estacionamiento, usuarios, vehiculos, almacen):
     operador = Operador('Operador de turno', '00000000', 'OP01')
     print(estacionamiento.nombre)
     operador.mostrar_informacion()
     while True:
+        try:
+            almacen.guardar(estacionamiento, usuarios, vehiculos)
+        except OSError as error:
+            print('No se pudo guardar. Los datos siguen en memoria:', error)
+            input('Resuelva el problema y pulse Enter para reintentar: ')
+            continue
         print('\n' + '|' * 18 + ' MENÚ PRINCIPAL ' + '|' * 18)
         print('\n1. Registrar usuario\n2. Registrar vehículo\n3. Ver espacios'
               '\n4. Registrar ingreso\n5. Registrar salida\n6. Reservar espacio'
@@ -210,3 +217,5 @@ if __name__ == '__main__':
         ejecutar()
     except (EOFError, KeyboardInterrupt):
         print('\nSesión finalizada.')
+    except (OSError, ValueError) as error:
+        print('No se pudo abrir o guardar el archivo de datos:', error)

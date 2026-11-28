@@ -5,7 +5,6 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
 from diseno import dibujar, TEXTO, GRIS, FONDO
-from estacionamiento import Estacionamiento
 from personas import Usuario
 from vehiculo import Motocicleta, Mototaxi, Auto, Camioneta
 from cobros import Pago, importe
@@ -87,18 +86,8 @@ class Aplicacion:
 
     def __init__(self, raiz, ruta_datos=None):
         self.raiz = raiz
-        self.estacionamiento = Estacionamiento('Estacionamiento UNSCH')
-        for prefijo, tipo in [('A', 'auto'), ('M', 'motocicleta'),
-                              ('T', 'mototaxi'), ('C', 'camioneta')]:
-            for n in range(1, 6):
-                self.estacionamiento.agregar_espacio(f'{prefijo}{n:02}', tipo.capitalize(), tipo)
-        self.usuarios = []
-        self.vehiculos = []
-        self.almacenamiento = Almacenamiento(ruta_datos if ruta_datos is not None else
-                                             Path(__file__).resolve().parents[1] / 'datos' / 'estacionamiento.json')
-        guardados = self.almacenamiento.cargar()
-        if guardados is not None:
-            self.estacionamiento, self.usuarios, self.vehiculos = guardados
+        self.almacenamiento = Almacenamiento(ruta_datos)
+        self.estacionamiento, self.usuarios, self.vehiculos = self.almacenamiento.iniciar()
         self.seccion = 'Resumen'
         self.panel = None
         raiz.title('Estaciona | Trabajo final de POO')

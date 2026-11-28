@@ -60,6 +60,14 @@ class Usuario(Persona):
     def codigo_usuario(self):
         return self.__codigo_usuario
 
+    def a_diccionario(self) -> dict:
+        return {"nombre": self.nombre_completo, "dni": self.documento,
+                "codigo": self.codigo_usuario, "autorizado": self.autorizado}
+
+    @classmethod
+    def desde_diccionario(cls, datos: dict):
+        return cls(datos["nombre"], datos["dni"], datos["codigo"], datos["autorizado"])
+
 
 class Operador(Persona):
     def __init__(self, nombre_completo, documento, codigo_empleado):
