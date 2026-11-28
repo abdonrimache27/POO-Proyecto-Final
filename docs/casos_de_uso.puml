@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+actor "Operador de turno" as Operador
+rectangle "Sistema de estacionamiento" {
+  usecase "Registrar usuario" as Usuario
+  usecase "Registrar vehículo" as Vehiculo
+  usecase "Consultar espacios" as Espacios
+  usecase "Registrar ingreso" as Ingreso
+  usecase "Emitir ticket" as Ticket
+  usecase "Reservar espacio" as Reserva
+  usecase "Cancelar reserva" as Cancelar
+  usecase "Cobrar salida" as Salida
+  usecase "Emitir comprobante" as Emitir
+  usecase "Consultar comprobante" as Consultar
+  usecase "Guardar comprobante en TXT" as Exportar
+  usecase "Registrar incidencia" as Incidencia
+}
+Operador -- Usuario
+Operador -- Vehiculo
+Operador -- Espacios
+Operador -- Ingreso
+Operador -- Reserva
+Operador -- Cancelar
+Operador -- Salida
+Operador -- Consultar
+Operador -- Incidencia
+Ingreso ..> Ticket : <<include>>
+Salida ..> Emitir : <<include>>
+Exportar ..> Consultar : <<extend>>
+[el operador elige Guardar]
+@enduml
