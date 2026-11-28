@@ -1,67 +1,63 @@
 # Trabajo final de POO
 
-Sistema de estacionamiento con interfaz gráfica Tkinter. Ejecutar desde esta carpeta:
+Sistema de estacionamiento en Python con interfaz Tkinter y módulos en español.
+
+## Ejecutar
+
+Requiere Python 3.10 o superior con Tkinter. No necesita paquetes externos.
+Desde esta carpeta:
 
 ```powershell
 python src/interfaz.py
 ```
 
-Requiere Python 3.10 o superior, sin paquetes externos. En Windows también
-puede utilizarse `py src/interfaz.py`.
+En Windows también sirve `py src/interfaz.py`. Para usar el menú de consola:
 
-Registre un usuario y un vehículo; consulte las plazas y registre el ingreso.
-El programa genera un ticket con número, placa, tipo, plaza, hora de ingreso
-y tarifa. Para la salida ingrese el número del ticket, revise el importe,
-elija el medio de pago y confirme. El comprobante se muestra en pantalla y
-puede consultarse nuevamente en la sección Comprobantes durante la sesión.
+```powershell
+python src/principal.py
+```
 
-## Tarifario de ejemplo
+## Guardado de datos
 
-| Vehículo | Soles por hora iniciada |
-| --- | ---: |
-| Motocicleta | 2.00 |
-| Mototaxi | 3.00 |
-| Auto | 5.00 |
-| Camioneta | 7.00 |
+Ambas versiones guardan y recuperan `datos/estacionamiento.json` automáticamente.
+La carpeta se crea junto a `src`; no depende de la ubicación de la terminal.
+Se conservan usuarios, vehículos, autorizaciones, plazas, ingresos, reservas,
+incidencias, tarifas y pagos. El DNI se guarda como texto para conservar ceros iniciales.
 
-Son valores de ejemplo configurables en Tarifario. Se cobra una hora mínima
-y toda fracción adicional cuenta como una hora. Exactamente 60 minutos es
-una hora; 60 minutos y un segundo son dos horas. La tarifa del ingreso queda
-conservada aunque se cambie el tarifario. La hora de salida se fija al iniciar
-el cobro; cancelar deja el vehículo dentro y permite cotizar de nuevo.
+Al actualizar una versión anterior, copie su carpeta `datos` junto a `src` con el
+programa cerrado. Si antes no existía un archivo JSON, los datos de aquella sesión
+no se pueden recuperar después de cerrarla. No ejecute consola e interfaz al mismo
+tiempo sobre el mismo archivo. Para respaldar, copie `datos` con el programa cerrado.
 
-## Pagos
+Un archivo dañado se conserva y se informa el error. La escritura usa un archivo
+temporal y reemplaza el destino solo cuando termina. El JSON de usuarios no se
+incluye en el repositorio ni en el paquete de entrega.
 
-Se admiten efectivo, Yape, Plin, Bipay, tarjeta de crédito y tarjeta de débito.
-En efectivo se valida el importe recibido y se calcula el vuelto. En los otros
-medios se solicita una referencia y el operador confirma la operación.
-No se solicitan números de tarjeta, claves ni códigos de seguridad.
-El programa registra el pago declarado por el operador; no procesa transferencias
-ni se conecta a bancos o billeteras. El comprobante es interno, sin valor tributario.
+## Uso
 
-## Entradas y operación
+1. Registre un usuario y un vehículo.
+2. Registre el ingreso; solo se ofrecen espacios compatibles y elegibles.
+3. Consulte el ticket con su hora de entrada y tarifa.
+4. Seleccione el ingreso para cobrar; revise el total, elija el medio y confirme.
+5. Consulte el comprobante, cierre y vuelva a abrir para verificar la recuperación.
 
-El formulario pide únicamente DNI y vuelve a solicitarlo si el formato es
-incorrecto o ya fue registrado. Conserva los datos previamente ingresados.
-Se validan también nombres, códigos, placas y campos obligatorios.
-El botón Cancelar cierra el formulario sin registrar la operación.
+Hay cinco plazas por categoría, veinte en total. Las tarifas iniciales por hora
+iniciada son: motocicleta S/ 2, mototaxi S/ 3, auto S/ 5 y camioneta S/ 7.
+Se cobra al menos una hora. La tarifa vigente al ingreso se conserva.
 
-Se crean 20 plazas: A01–A05 para autos, M01–M05 para motocicletas,
-T01–T05 para mototaxis y C01–C05 para camionetas. Las reservas son inmediatas. No se permite un ingreso duplicado
-o incompatible. El pago confirmado libera la plaza; una cancelación no la libera.
-La interfaz guarda automáticamente los datos, tickets y pagos en un archivo local.
+Se admiten efectivo con vuelto, Yape, Plin, Bipay y tarjeta de crédito o débito.
+Los medios electrónicos requieren referencia y verificación manual del operador.
+El sistema registra pagos; no realiza transferencias. El comprobante es interno.
 
-## Archivos principales
+## Organización
 
-- `personas.py`: usuarios y operador.
-- `vehiculo.py`: Vehiculo, Motocicleta, Mototaxi, Auto y Camioneta.
-- `eventos.py`: registros, reservas e incidencias.
-- `estacionamiento.py`: plazas, ingresos, salidas y pagos.
-- `cobros.py`: Tarifario, Cotizacion y Pago.
-- `validaciones.py`: comprobaciones de entrada.
-- `principal.py`: menú.
-- `interfaz.py`: aplicación gráfica y formularios Tkinter.
-- `diseno.py`: diseño y colores del panel.
+- `personas.py` y `vehiculo.py`: entidades y conversión a diccionarios.
+- `estacionamiento.py` y `eventos.py`: plazas, registros, reservas e incidencias.
+- `cobros.py`: tarifas, cotizaciones y pagos.
+- `validaciones.py` y `errores.py`: validación y errores del sistema.
+- `almacenamiento.py`: archivo JSON y recuperación de objetos.
+- `interfaz.py` y `diseno.py`: ventanas, formularios y panel.
+- `principal.py`: menú de consola.
 
 ## Pruebas
 
@@ -70,51 +66,7 @@ $env:PYTHONPATH="src"
 python -m unittest discover -s tests -v
 ```
 
-Se incluyen pruebas de las clases, validaciones, cobros y formularios gráficos.
-Las pruebas gráficas requieren Tkinter y una pantalla disponible; en entornos
-sin pantalla se omiten automáticamente.
-El Word y el UML publicados previamente requieren sincronización con esta
-ampliación de tarifas y pagos.
-
-En Linux/macOS: `PYTHONPATH=src python3 -m unittest discover -s tests -v`.
-
-
-## Interfaz gráfica con Tkinter
-
-Desde la carpeta principal del proyecto:
-
-```bash
-python src/interfaz.py
-```
-
-En Windows también puede utilizar `py src/interfaz.py`. Se requiere Python 3
-con Tkinter (incluido en el instalador habitual de Python para Windows).
-La interfaz no requiere instalar paquetes adicionales.
-
-El panel muestra 20 espacios, cinco por tipo de vehículo, con sus estados en
-tiempo real. Las secciones permiten registrar usuarios y vehículos, emitir
-tickets de ingreso, cobrar y registrar salidas, reservar o cancelar espacios,
-registrar incidencias, consultar tarifas y guardar tickets y comprobantes en
-archivos de texto. Para cobrar, seleccione un registro de ingreso en la tabla.
-Los formularios conservan los datos cuando hay errores de validación.
-
-Los datos se guardan automáticamente y se recuperan al abrir el programa. Los pagos
-digitales se registran después de la verificación manual del operador; no hay
-conexión con entidades financieras. Los comprobantes son internos y sin valor
-tributario. Los informes y diagramas anteriores están pendientes de actualizar
-para reflejar la interfaz gráfica.
-
-La versión de consola sigue disponible con `python src/principal.py`.
-
-## Guardado automático
-
-La interfaz almacena usuarios, vehículos, autorizaciones, espacios, ingresos,
-reservas, incidencias, tarifas y comprobantes en `datos/estacionamiento.json`.
-La carpeta se crea automáticamente junto a `src`, independientemente de la
-carpeta desde la cual se ejecute Python. No se necesitan paquetes adicionales.
-La versión de consola conserva su funcionamiento en memoria.
-
-Conserve la carpeta `datos` al actualizar o trasladar el proyecto; puede copiarla
-con el programa cerrado para hacer un respaldo. El archivo es local y no se
-publica en GitHub. Si no se puede guardar, la aplicación muestra el error; si
-el archivo no se puede leer al iniciar, lo conserva y detiene la apertura.
+Las pruebas usan archivos temporales. Las pruebas gráficas requieren una pantalla.
+Los casos de uso y las clases de persistencia se describen en `docs/diseno_actual.md`.
+El informe Word anterior se mantiene separado y corresponde a la versión anterior
+a esta revisión del código.
