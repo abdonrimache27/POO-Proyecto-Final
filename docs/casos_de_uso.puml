@@ -1,6 +1,8 @@
 @startuml
 left to right direction
-skinparam monochrome true
+skinparam usecaseBackgroundColor #707070
+skinparam usecaseFontColor white
+skinparam usecaseBorderColor #444444
 skinparam shadowing false
 actor "Operador de turno" as Operador
 rectangle "Sistema de estacionamiento" {
@@ -9,6 +11,7 @@ rectangle "Sistema de estacionamiento" {
   usecase "Consultar espacios" as Espacios
   usecase "Registrar ingreso" as Ingreso
   usecase "Emitir ticket" as Ticket
+  usecase "Verificar disponibilidad" as Disponible
   usecase "Reservar espacio" as Reserva
   usecase "Cancelar reserva" as Cancelar
   usecase "Cobrar salida" as Salida
@@ -28,6 +31,7 @@ Operador -- Consultar
 Operador -- Incidencia
 Ingreso ..> Ticket : <<include>>
 Salida ..> Emitir : <<include>>
+Reserva ..> Disponible : <<include>>
 Exportar ..> Consultar : <<extend>>
-[el operador elige Guardar]
+note right of Exportar : Opcional en Tkinter
 @enduml

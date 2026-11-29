@@ -1,50 +1,30 @@
-# Ejecución online del sistema
+# Ejecución compartida en red
 
-## Consola con GitHub Codespaces
+1. Extraiga el proyecto y abra una terminal en la raíz.
+2. Ejecute `python src/servidor.py --host 0.0.0.0 --port 8000 --datos datos/pruebas_clase.json`.
+3. En el servidor abra `http://localhost:8000`.
+4. Consulte la IPv4 del adaptador activo con `ipconfig`.
+5. Los compañeros abren `http://IP-DEL-SERVIDOR:8000` desde la misma red.
+6. Mantenga la terminal y el equipo encendidos. Ctrl+C detiene el servidor.
 
-1. Abra el repositorio privado con su cuenta de GitHub.
-2. Seleccione **Code → Codespaces → Create codespace on main**.
-3. En la terminal del entorno ejecute:
+localhost designa el dispositivo de quien abre el navegador; no se comparte esa dirección.
+0.0.0.0 permite escuchar conexiones, pero tampoco es la dirección para los compañeros.
+Si no conecta, verifique el acceso local, la IP, el puerto y la red. Si Windows pide permiso,
+permita Python solo en la red privada de confianza. No desactive el firewall completo.
+La red del aula puede aislar dispositivos: esa conectividad debe comprobarse en clase.
 
-   ```bash
-   python src/principal.py
-   ```
+El archivo indicado por --datos se resuelve desde la terminal. Sin esa opción se usa
+`datos/estacionamiento.json` junto a src. Abra una sola entrada por JSON y haga respaldos
+con el servidor detenido. No publique datos personales en GitHub.
 
-Esto ejecuta la versión de consola, no la ventana gráfica. Esa entrada mantiene
-los datos en memoria; el guardado JSON corresponde a `src/interfaz.py`.
-Codespaces utiliza los recursos y las condiciones de uso de su cuenta.
+GitHub almacena el código; no ejecuta automáticamente Python. Tkinter es de escritorio;
+servidor.py ofrece la nueva interfaz web. Todos deben usar la misma instancia para compartir datos.
+GitHub Pages no ejecuta este servidor Python.
 
-## La ventana Tkinter en el navegador
+Codespaces puede ejecutar Python y reenviar puertos, privados por defecto. No se configuró
+un despliegue remoto. Antes de exponer esta aplicación en internet deben añadirse autenticación,
+configuración del proxy HTTPS y pruebas; la comprobación de origen actual espera HTTP directo.
+[Puertos en Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace).
 
-Tkinter requiere una pantalla gráfica. Para mostrar la misma aplicación desde
-Codespaces hay que preparar un contenedor con escritorio remoto, instalar Python
-con Tkinter y conectar el navegador mediante noVNC. El proyecto actual no incluye
-esa configuración ni un despliegue online probado.
-
-La función oficial `desktop-lite` de Development Containers proporciona un
-escritorio virtual. Una vez configurado:
-
-1. Abra el puerto **6080** en la pestaña **Ports**, manteniendo el acceso privado.
-2. Abra su dirección en el navegador y conecte con las credenciales configuradas
-   para el escritorio.
-3. Desde la terminal del entorno gráfico ejecute `python3 src/interfaz.py`.
-4. Conserve un respaldo de `datos/estacionamiento.json` antes de eliminar el
-   entorno. Los datos se guardarán en ese entorno remoto, no en su computadora.
-
-La instalación debe comprobarse en el contenedor elegido. Ejecutar simplemente
-`python src/interfaz.py` en un Codespace sin escritorio no basta para mostrarla.
-No cambie el puerto a público para compartir datos de usuarios.
-
-## Aplicación web con un enlace
-
-Para ofrecer una página que el docente pueda abrir directamente, habría que
-crear una interfaz web y adaptar la persistencia y el acceso para el servidor.
-Las clases del dominio pueden reutilizarse. La versión Tkinter no se convierte
-en web por subirla a GitHub o a GitHub Pages.
-
-## Fuentes oficiales
-
-- [Inicio rápido de GitHub Codespaces](https://docs.github.com/en/codespaces/getting-started/quickstart).
-- [Escritorio remoto desktop-lite](https://github.com/devcontainers/features/tree/main/src/desktop-lite).
-- [Puertos en Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace).
-- [Limitación de Tkinter en PythonAnywhere](https://help.pythonanywhere.com/pages/TkinterPygameEtc).
+La biblioteca http.server está destinada aquí a una práctica académica, no a producción.
+[Documentación de Python](https://docs.python.org/3/library/http.server.html).
