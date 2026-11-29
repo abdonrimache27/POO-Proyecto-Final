@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1350" viewBox="0 0 1900 1350">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Tarifas cotizaciones y pagos</text>
+<rect x="50" y="110" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="110" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="154" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Tarifario</text>
+<text x="66" y="217" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __tarifas: dict[str, Decimal]</text>
+<polyline points="50,231 900,231" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="275" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ tarifa(tipo: str): Decimal</text>
+<text x="66" y="313" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ actualizar(tipo: str, valor: str): None</text>
+<rect x="50" y="550" width="850" height="414" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="550" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="594" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Cotizacion</text>
+<text x="66" y="657" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __registro: Registro</text>
+<text x="66" y="695" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __salida: datetime</text>
+<text x="66" y="733" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __tarifa: Decimal</text>
+<text x="66" y="771" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __horas: int</text>
+<text x="66" y="809" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ total: Decimal {property, readOnly}</text>
+<polyline points="50,823 900,823" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="867" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(registro: Registro, salida: datetime,</text>
+<text x="66" y="905" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  tarifa: Decimal): None</text>
+<text x="66" y="943" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ detalle(): str</text>
+<rect x="1000" y="550" width="850" height="490" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="550" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="594" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Pago</text>
+<text x="1016" y="657" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ MEDIOS: tuple[str, ...]</text>
+<text x="1016" y="695" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __numero: int</text>
+<text x="1016" y="733" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __cotizacion: Cotizacion</text>
+<text x="1016" y="771" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __medio: str</text>
+<text x="1016" y="809" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __recibido: Decimal</text>
+<text x="1016" y="847" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __referencia: str</text>
+<polyline points="1000,861 1850,861" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="905" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(numero: int, cotizacion: Cotizacion,</text>
+<text x="1016" y="943" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  medio: str, recibido: str | None, referencia:</text>
+<text x="1016" y="981" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  str): None</text>
+<text x="1016" y="1019" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ comprobante(): str</text>
+<polyline points="1000,800 900,800" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="922.0,788.0 900,800 922.0,812.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="915" y="780" font-family="Consolas" font-size="25" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<text x="45" y="1318" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Pago se asocia a una Cotizacion; cada Cotizacion conserva un Registro y la tarifa del ingreso.</text>
+</svg>

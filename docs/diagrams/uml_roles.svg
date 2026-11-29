@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1500" viewBox="0 0 1900 1500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Personas y roles</text>
+<rect x="500" y="100" width="900" height="414" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="500" y="100" width="900" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="520" y="144" font-family="Consolas" font-size="31" font-weight="normal" font-style="italic" text-decoration="none" fill="white">Persona</text>
+<text x="516" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __documento: str</text>
+<text x="516" y="245" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __nombre_completo: str</text>
+<text x="516" y="283" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ nombre_completo: str {property}</text>
+<text x="516" y="321" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ documento: str {property, readOnly}</text>
+<polyline points="500,335 1400,335" fill="none" stroke="#444" stroke-width="3"/>
+<text x="516" y="379" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(nombre_completo: str, documento: str):</text>
+<text x="516" y="417" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  None</text>
+<text x="516" y="455" font-family="Consolas" font-size="27" font-weight="normal" font-style="italic" text-decoration="none" fill="#222222">+ describir_rol(): str</text>
+<text x="516" y="493" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ mostrar_informacion(): None</text>
+<rect x="50" y="700" width="850" height="338" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="700" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="744" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Usuario</text>
+<text x="66" y="807" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo_usuario: str</text>
+<text x="66" y="845" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __autorizado: bool</text>
+<polyline points="50,859 900,859" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="903" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ describir_rol(): str</text>
+<text x="66" y="941" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ a_diccionario(): dict</text>
+<text x="66" y="979" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ desde_diccionario(datos: dict): Usuario</text>
+<text x="66" y="1017" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">  {classmethod}</text>
+<rect x="1000" y="700" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="700" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="744" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Operador</text>
+<text x="1016" y="807" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo_empleado: str</text>
+<polyline points="1000,821 1850,821" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="865" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ describir_rol(): str</text>
+<text x="1016" y="903" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ mostrar_informacion(): None</text>
+<polyline points="475,700 475,610 780,610 780,514" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="780,514 792.0,536.0 768.0,536.0" fill="white" stroke="#444" stroke-width="3"/>
+<polyline points="1425,700 1425,610 1120,610 1120,514" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="1120,514 1132.0,536.0 1108.0,536.0" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="500" y="1200" width="900" height="186" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="500" y="1200" width="900" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="520" y="1244" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">UsuarioOperador</text>
+<text x="516" y="1307" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo_empleado: str</text>
+<polyline points="500,1321 1400,1321" fill="none" stroke="#444" stroke-width="3"/>
+<text x="516" y="1365" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ describir_rol(): str</text>
+<polyline points="780,1200 780,1160 475,1160 475,1038" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="475,1038 487.0,1060.0 463.0,1060.0" fill="white" stroke="#444" stroke-width="3"/>
+<polyline points="1120,1200 1120,1120 1425,1120 1425,924" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="1425,924 1437.0,946.0 1413.0,946.0" fill="white" stroke="#444" stroke-width="3"/>
+<text x="45" y="1468" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Vista de miembros principales; tipos inferidos del código. + público  - privado  # protegido.</text>
+</svg>

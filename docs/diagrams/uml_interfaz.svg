@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1390" viewBox="0 0 1900 1390">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Interfaz gráfica y servidor compartido</text>
+<rect x="50" y="100" width="850" height="414" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="100" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="144" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Aplicacion</text>
+<text x="66" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ almacenamiento: Almacenamiento</text>
+<text x="66" y="245" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ estacionamiento: Estacionamiento</text>
+<polyline points="50,259 900,259" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="303" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(raiz: Tk, ruta_datos: str | None):</text>
+<text x="66" y="341" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  None</text>
+<text x="66" y="379" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ espacios_para(usuario: Usuario, vehiculo:</text>
+<text x="66" y="417" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  Vehiculo, reserva: bool): list[Espacio]</text>
+<text x="66" y="455" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ guardar_datos(): bool</text>
+<text x="66" y="493" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ refrescar(): None</text>
+<rect x="1000" y="100" width="850" height="338" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="100" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="144" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Formulario</text>
+<text x="1016" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ aplicacion: Aplicacion</text>
+<polyline points="1000,221 1850,221" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="265" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(aplicacion: Aplicacion, titulo: str,</text>
+<text x="1016" y="303" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  campos: list, guardar: Callable, nota: str):</text>
+<text x="1016" y="341" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  None</text>
+<text x="1016" y="379" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ valor(campo: str, validar: Callable): Any</text>
+<text x="1016" y="417" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ confirmar(guardar: Callable): None</text>
+<polyline points="1000,280 900,280" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="922.0,268.0 900,280 922.0,292.0" fill="none" stroke="#444" stroke-width="3"/>
+<rect x="50" y="780" width="850" height="452" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="780" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="824" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">SistemaCompartido</text>
+<text x="66" y="887" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ almacen: Almacenamiento</text>
+<text x="66" y="925" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ estacionamiento: Estacionamiento</text>
+<text x="66" y="963" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ usuarios: list[Usuario]</text>
+<text x="66" y="1001" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ vehiculos: list[Vehiculo]</text>
+<text x="66" y="1039" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ cerrojo: RLock</text>
+<text x="66" y="1077" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ cotizaciones: dict</text>
+<polyline points="50,1091 900,1091" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="1135" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ estado(): dict</text>
+<text x="66" y="1173" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ operar(accion: str, datos: dict): dict</text>
+<text x="66" y="1211" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ ejecutar(accion: str, d: dict): dict</text>
+<rect x="1000" y="780" width="850" height="300" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="780" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="824" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Almacenamiento</text>
+<text x="1016" y="887" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ ruta: Path</text>
+<polyline points="1000,901 1850,901" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="945" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ guardar(estacionamiento: Estacionamiento,</text>
+<text x="1016" y="983" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  usuarios: list[Usuario], vehiculos:</text>
+<text x="1016" y="1021" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  list[Vehiculo]): None</text>
+<text x="1016" y="1059" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ iniciar(): tuple</text>
+<polyline points="900,970 1000,970" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="978.0,982.0 1000,970 978.0,958.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="45" y="1358" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Tkinter y web son entradas alternativas. El servidor coordina navegadores con un único estado y JSON.</text>
+</svg>

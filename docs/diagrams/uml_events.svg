@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1300" viewBox="0 0 1900 1300">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Registros reservas e incidencias</text>
+<rect x="50" y="110" width="540" height="452" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="110" width="540" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="154" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Registro</text>
+<text x="66" y="217" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo: int</text>
+<text x="66" y="255" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __entrada: datetime</text>
+<text x="66" y="293" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __salida: datetime | None</text>
+<text x="66" y="331" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __usuario: Usuario</text>
+<text x="66" y="369" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __vehiculo: Vehiculo</text>
+<text x="66" y="407" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __espacio: Espacio</text>
+<polyline points="50,421 590,421" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="465" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ cerrar(momento: datetime):</text>
+<text x="66" y="503" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  None</text>
+<text x="66" y="541" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ minutos_permanencia(): int</text>
+<polyline points="135,562 135,1020 135,1020 135,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="123.0,1058.0 135,1080 147.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="70" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="50" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="58" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Usuario</text>
+<polyline points="50,1130 220,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="50,1158 220,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="320,562 320,1020 320,1020 320,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="308.0,1058.0 320,1080 332.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="255" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="235" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="243" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Vehiculo</text>
+<polyline points="235,1130 405,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="235,1158 405,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="505,562 505,1020 505,1020 505,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="493.0,1058.0 505,1080 517.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="440" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="420" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="428" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Espacio</text>
+<polyline points="420,1130 590,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="420,1158 590,1158" fill="none" stroke="#444" stroke-width="3"/>
+<rect x="680" y="110" width="540" height="490" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="680" y="110" width="540" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="700" y="154" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Reserva</text>
+<text x="696" y="217" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo: int</text>
+<text x="696" y="255" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __inicio: datetime</text>
+<text x="696" y="293" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __fin: datetime</text>
+<text x="696" y="331" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __estado: str</text>
+<text x="696" y="369" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __usuario: Usuario</text>
+<text x="696" y="407" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __vehiculo: Vehiculo</text>
+<text x="696" y="445" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __espacio: Espacio</text>
+<polyline points="680,459 1220,459" fill="none" stroke="#444" stroke-width="3"/>
+<text x="696" y="503" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ es_valida(momento:</text>
+<text x="696" y="541" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  datetime): bool</text>
+<text x="696" y="579" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ finalizar(estado: str): None</text>
+<polyline points="765,600 765,1020 765,1020 765,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="753.0,1058.0 765,1080 777.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="700" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="680" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="688" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Usuario</text>
+<polyline points="680,1130 850,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="680,1158 850,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="950,600 950,1020 950,1020 950,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="938.0,1058.0 950,1080 962.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="885" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="865" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="873" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Vehiculo</text>
+<polyline points="865,1130 1035,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="865,1158 1035,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1135,600 1135,1020 1135,1020 1135,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1123.0,1058.0 1135,1080 1147.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1070" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">1</text>
+<rect x="1050" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="1058" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Espacio</text>
+<polyline points="1050,1130 1220,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1050,1158 1220,1158" fill="none" stroke="#444" stroke-width="3"/>
+<rect x="1310" y="110" width="540" height="414" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1310" y="110" width="540" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1330" y="154" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Incidencia</text>
+<text x="1326" y="217" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo: int</text>
+<text x="1326" y="255" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __momento: datetime</text>
+<text x="1326" y="293" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __tipo: str</text>
+<text x="1326" y="331" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __descripcion: str</text>
+<text x="1326" y="369" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __usuario: Usuario | None</text>
+<text x="1326" y="407" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __vehiculo: Vehiculo | None</text>
+<text x="1326" y="445" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __espacio: Espacio | None</text>
+<polyline points="1310,459 1850,459" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1326" y="503" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ detalle(): str</text>
+<polyline points="1395,524 1395,1020 1395,1020 1395,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1383.0,1058.0 1395,1080 1407.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1330" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">0..1</text>
+<rect x="1310" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="1318" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Usuario</text>
+<polyline points="1310,1130 1480,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1310,1158 1480,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1580,524 1580,1020 1580,1020 1580,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1568.0,1058.0 1580,1080 1592.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1515" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">0..1</text>
+<rect x="1495" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="1503" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Vehiculo</text>
+<polyline points="1495,1130 1665,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1495,1158 1665,1158" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1765,524 1765,1020 1765,1020 1765,1080" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1753.0,1058.0 1765,1080 1777.0,1058.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1700" y="1058" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">0..1</text>
+<rect x="1680" y="1080" width="170" height="105" fill="white" stroke="#444" stroke-width="3"/>
+<text x="1688" y="1116" font-family="Arial" font-size="24" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Espacio</text>
+<polyline points="1680,1130 1850,1130" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1680,1158 1850,1158" fill="none" stroke="#444" stroke-width="3"/>
+<text x="45" y="1268" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Las referencias son asociaciones. Incidencia admite referencias opcionales; las otras dos clases no.</text>
+</svg>
