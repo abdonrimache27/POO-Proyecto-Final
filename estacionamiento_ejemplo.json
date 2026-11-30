@@ -2,25 +2,25 @@
   "version": 1,
   "usuarios": [
     {
-      "nombre": "Ana Ejemplo",
-      "dni": "00000001",
+      "nombre": "Abdon Rimache Vargas",
+      "dni": "71882625",
       "codigo": "REG-0001",
       "autorizado": true
     },
     {
-      "nombre": "Luis Ejemplo",
-      "dni": "00000002",
+      "nombre": "Luis Fernando Quispe Cusiche",
+      "dni": "45783627",
       "codigo": "REG-0002",
       "autorizado": true
     },
     {
-      "nombre": "Rosa Ejemplo",
-      "dni": "00000003",
+      "nombre": "Jhon Risco Guillen",
+      "dni": "90284902",
       "codigo": "REG-0003",
       "autorizado": true
     },
     {
-      "nombre": "Pedro Ejemplo",
+      "nombre": "Pedro Prueba",
       "dni": "00000004",
       "codigo": "REG-0004",
       "autorizado": true
