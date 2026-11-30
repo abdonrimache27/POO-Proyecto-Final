@@ -1,4 +1,4 @@
-# Trabajo final de POO
+# Estacionamiento
 
 Sistema de estacionamiento en Python con interfaz Tkinter y módulos en español.
 
