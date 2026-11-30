@@ -15,6 +15,9 @@ triangulares indican herencia, el rombo composición y la línea discontinua dep
 
 ## Vehículos
 
+Vehiculo referencia a su propietario Usuario. La multiplicidad 0..1 permite abrir
+archivos anteriores; cada nuevo registro conjunto exige un propietario.
+
 ![Vehículos](diagrams/uml_vehiculos.png)
 
 ## Espacios

@@ -6,8 +6,7 @@ skinparam usecaseBorderColor #444444
 skinparam shadowing false
 actor "Operador de turno" as Operador
 rectangle "Sistema de estacionamiento" {
-  usecase "Registrar usuario" as Usuario
-  usecase "Registrar vehículo" as Vehiculo
+  usecase "Registrar propietario y vehículo" as Registro
   usecase "Consultar espacios" as Espacios
   usecase "Registrar ingreso" as Ingreso
   usecase "Emitir ticket" as Ticket
@@ -20,8 +19,7 @@ rectangle "Sistema de estacionamiento" {
   usecase "Guardar comprobante en TXT" as Exportar
   usecase "Registrar incidencia" as Incidencia
 }
-Operador -- Usuario
-Operador -- Vehiculo
+Operador -- Registro
 Operador -- Espacios
 Operador -- Ingreso
 Operador -- Reserva
