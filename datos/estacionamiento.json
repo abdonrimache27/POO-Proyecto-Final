@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "usuarios": [
+    {
+      "nombre": "Abdon Rimache Vargas",
+      "dni": "71882524",
+      "codigo": "REG-0001",
+      "autorizado": true
+    },
+    {
+      "nombre": "Fernando Quispe Cusiche",
+      "dni": "71882625",
+      "codigo": "REG-0002",
+      "autorizado": true
+    },
+    {
+      "nombre": "Jhon Risco Guillen",
+      "dni": "87092819",
+      "codigo": "REG-0003",
+      "autorizado": true
+    },
+    {
+      "nombre": "Pelayo Quispe Bautista",
+      "dni": "91383900",
+      "codigo": "REG-0004",
+      "autorizado": true
+    },
+    {
+      "nombre": "Marcelino Ramirez Gonzales",
+      "dni": "87902001",
+      "codigo": "REG-0005",
+      "autorizado": true
+    },
+    {
+      "nombre": "Qarith Huamani Lopez",
+      "dni": "15657343",
+      "codigo": "REG-0006",
+      "autorizado": true
+    },
+    {
+      "nombre": "Yidel Huamani Chankos",
+      "dni": "72898291",
+      "codigo": "REG-0007",
+      "autorizado": true
+    },
+    {
+      "nombre": "Dany Rojas de la Cruz",
+      "dni": "82093890",
+      "codigo": "REG-0008",
+      "autorizado": true
+    }
+  ],
+  "vehiculos": [
+    {
+      "tipo": "motocicleta",
+      "placa": "91151I",
+      "marca": "Bajaj",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0001"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "C32828",
+      "marca": "KTM",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0002"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "1099C7",
+      "marca": "Italika",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0003"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "8910IC",
+      "marca": "Honda",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0004"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "27784I",
+      "marca": "Yamaha",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0005"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "1223Y6",
+      "marca": "Hero",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0006"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "8733P1",
+      "marca": "Honda",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0007"
+    },
+    {
+      "tipo": "motocicleta",
+      "placa": "7373Z1",
+      "marca": "Ducati",
+      "modelo": "No especificado",
+      "color": "No especificado",
+      "propietario": "REG-0008"
+    }
+  ],
+  "estacionamiento": {
+    "nombre": "Estacionamiento UNSCH",
+    "espacios": [
+      {
+        "numero": "A01",
+        "zona": "Auto",
+        "tipo": "auto"
+      },
+      {
+        "numero": "A02",
+        "zona": "Auto",
+        "tipo": "auto"
+      },
+      {
+        "numero": "A03",
+        "zona": "Auto",
+        "tipo": "auto"
+      },
+      {
+        "numero": "A04",
+        "zona": "Auto",
+        "tipo": "auto"
+      },
+      {
+        "numero": "A05",
+        "zona": "Auto",
+        "tipo": "auto"
+      },
+      {
+        "numero": "M01",
+        "zona": "Motocicleta",
+        "tipo": "motocicleta"
+      },
+      {
+        "numero": "M02",
+        "zona": "Motocicleta",
+        "tipo": "motocicleta"
+      },
+      {
+        "numero": "M03",
+        "zona": "Motocicleta",
+        "tipo": "motocicleta"
+      },
+      {
+        "numero": "M04",
+        "zona": "Motocicleta",
+        "tipo": "motocicleta"
+      },
+      {
+        "numero": "M05",
+        "zona": "Motocicleta",
+        "tipo": "motocicleta"
+      },
+      {
+        "numero": "T01",
+        "zona": "Mototaxi",
+        "tipo": "mototaxi"
+      },
+      {
+        "numero": "T02",
+        "zona": "Mototaxi",
+        "tipo": "mototaxi"
+      },
+      {
+        "numero": "T03",
+        "zona": "Mototaxi",
+        "tipo": "mototaxi"
+      },
+      {
+        "numero": "T04",
+        "zona": "Mototaxi",
+        "tipo": "mototaxi"
+      },
+      {
+        "numero": "T05",
+        "zona": "Mototaxi",
+        "tipo": "mototaxi"
+      },
+      {
+        "numero": "C01",
+        "zona": "Camioneta",
+        "tipo": "camioneta"
+      },
+      {
+        "numero": "C02",
+        "zona": "Camioneta",
+        "tipo": "camioneta"
+      },
+      {
+        "numero": "C03",
+        "zona": "Camioneta",
+        "tipo": "camioneta"
+      },
+      {
+        "numero": "C04",
+        "zona": "Camioneta",
+        "tipo": "camioneta"
+      },
+      {
+        "numero": "C05",
+        "zona": "Camioneta",
+        "tipo": "camioneta"
+      }
+    ],
+    "tarifas": {
+      "motocicleta": "2.00",
+      "mototaxi": "3.00",
+      "auto": "5.00",
+      "camioneta": "7.00"
+    },
+    "registros": [],
+    "reservas": [],
+    "incidencias": [],
+    "pagos": []
+  }
+}
