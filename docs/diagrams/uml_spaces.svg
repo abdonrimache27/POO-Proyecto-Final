@@ -38,7 +38,7 @@
 <text x="1266" y="503" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  None</text>
 <polyline points="1150,300 1250,300" fill="none" stroke="#444" stroke-width="3"/>
 <polygon points="1150,300 1165,290 1180,300 1165,310" fill="#444"/>
-<text x="1185" y="283" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">20</text>
+<text x="1185" y="283" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">0..*</text>
 <text x="1260" y="727" font-family="Arial" font-size="27" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Composición</text>
 <text x="1260" y="775" font-family="Consolas" font-size="25" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Cinco plazas por tipo.</text>
 <text x="45" y="1388" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Vista de miembros principales; tipos inferidos del código. + público  - privado  # protegido.</text>

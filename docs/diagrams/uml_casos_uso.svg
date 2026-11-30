@@ -10,10 +10,11 @@
 <text x="60" y="900" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Operador</text>
 <polyline points="190,730 500,260" fill="none" stroke="#444" stroke-width="3"/>
 <ellipse cx="725" cy="260" rx="225" ry="53" fill="#707070" stroke="#444" stroke-width="3"/>
-<text x="621.5" y="268" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Registrar usuario</text>
+<text x="591.0" y="251" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Registrar propietario y</text>
+<text x="674.5" y="283" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">vehículo</text>
 <polyline points="190,730 500,430" fill="none" stroke="#444" stroke-width="3"/>
 <ellipse cx="725" cy="430" rx="225" ry="53" fill="#707070" stroke="#444" stroke-width="3"/>
-<text x="616.0" y="438" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Registrar vehículo</text>
+<text x="610.0" y="438" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Consultar espacios</text>
 <polyline points="190,730 500,600" fill="none" stroke="#444" stroke-width="3"/>
 <ellipse cx="725" cy="600" rx="225" ry="53" fill="#707070" stroke="#444" stroke-width="3"/>
 <text x="621.5" y="608" font-family="Arial" font-size="25" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Registrar ingreso</text>

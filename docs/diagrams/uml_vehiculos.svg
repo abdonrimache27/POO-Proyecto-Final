@@ -1,56 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1510" viewBox="0 0 1900 1510">
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1710" viewBox="0 0 1900 1710">
 <rect width="100%" height="100%" fill="white"/>
-<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Vehículos y especializaciones</text>
-<rect x="450" y="100" width="1000" height="528" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="450" y="100" width="1000" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
-<text x="470" y="144" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Vehiculo</text>
-<text x="466" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __placa: str</text>
-<text x="466" y="245" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __marca: str</text>
-<text x="466" y="283" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __modelo: str</text>
-<text x="466" y="321" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __color: str</text>
-<text x="466" y="359" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __tipo: str</text>
-<text x="466" y="397" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ placa: str {property, readOnly}</text>
-<text x="466" y="435" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ tipo: str {property}</text>
-<polyline points="450,449 1450,449" fill="none" stroke="#444" stroke-width="3"/>
-<text x="466" y="493" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str, color: str,</text>
-<text x="466" y="531" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  tipo: str): None</text>
-<text x="466" y="569" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ a_diccionario(): dict</text>
-<text x="466" y="607" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ desde_diccionario(datos: dict): Vehiculo {classmethod}</text>
-<rect x="50" y="880" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="50" y="880" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
-<text x="70" y="924" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Motocicleta</text>
-<text x="66" y="987" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;motocicleta&quot;</text>
-<polyline points="50,1001 900,1001" fill="none" stroke="#444" stroke-width="3"/>
-<text x="66" y="1045" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
-<text x="66" y="1083" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
-<polyline points="475,880 475,800 800,800 800,628" fill="none" stroke="#444" stroke-width="3"/>
+<text x="45" y="61" font-family="Arial" font-size="36" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Vehículos propietarios y especializaciones</text>
+<rect x="50" y="100" width="1100" height="528" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="100" width="1100" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="144" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Vehiculo</text>
+<text x="66" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __placa: str</text>
+<text x="66" y="245" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __marca: str</text>
+<text x="66" y="283" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __modelo: str</text>
+<text x="66" y="321" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __color: str</text>
+<text x="66" y="359" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __tipo: str</text>
+<text x="66" y="397" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __propietario: Usuario | None</text>
+<text x="66" y="435" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ placa: str {property, readOnly}</text>
+<text x="66" y="473" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ propietario: Usuario | None {property, readOnly}</text>
+<polyline points="50,487 1150,487" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="531" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ asignar_propietario(usuario: Usuario): None</text>
+<text x="66" y="569" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ a_diccionario(): dict</text>
+<text x="66" y="607" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ desde_diccionario(datos: dict): Vehiculo {classmethod}</text>
+<rect x="1350" y="100" width="500" height="186" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1350" y="100" width="500" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1370" y="144" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Usuario</text>
+<text x="1366" y="207" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">- __codigo_usuario: str</text>
+<polyline points="1350,221 1850,221" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1366" y="265" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ a_diccionario(): dict</text>
+<polyline points="1150,260 1350,260" fill="none" stroke="#444" stroke-width="3"/>
+<polyline points="1328.0,272.0 1350,260 1328.0,248.0" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1230" y="243" font-family="Consolas" font-size="25" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">0..1</text>
+<text x="1360" y="477" font-family="Arial" font-size="27" font-weight="bold" font-style="normal" text-decoration="none" fill="#222222">Propietario</text>
+<text x="1360" y="524" font-family="Consolas" font-size="24" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Datos antiguos:</text>
+<text x="1360" y="564" font-family="Consolas" font-size="24" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">vínculo opcional.</text>
+<text x="1360" y="624" font-family="Consolas" font-size="24" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Registro nuevo:</text>
+<text x="1360" y="664" font-family="Consolas" font-size="24" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">vínculo obligatorio.</text>
+<rect x="50" y="1020" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="1020" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="1064" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Motocicleta</text>
+<text x="66" y="1127" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;motocicleta&quot;</text>
+<polyline points="50,1141 900,1141" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="1185" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
+<text x="66" y="1223" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
+<polyline points="475,1020 475,930 400,930 400,628" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="400,628 412.0,650.0 388.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="1020" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="1020" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="1064" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Mototaxi</text>
+<text x="1016" y="1127" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;mototaxi&quot;</text>
+<polyline points="1000,1141 1850,1141" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="1185" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
+<text x="1016" y="1223" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
+<polyline points="1425,1020 1425,930 800,930 800,628" fill="none" stroke="#444" stroke-width="3"/>
 <polygon points="800,628 812.0,650.0 788.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="1000" y="880" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="1000" y="880" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
-<text x="1020" y="924" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Mototaxi</text>
-<text x="1016" y="987" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;mototaxi&quot;</text>
-<polyline points="1000,1001 1850,1001" fill="none" stroke="#444" stroke-width="3"/>
-<text x="1016" y="1045" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
-<text x="1016" y="1083" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
-<polyline points="1425,880 1425,800 1100,800 1100,628" fill="none" stroke="#444" stroke-width="3"/>
-<polygon points="1100,628 1112.0,650.0 1088.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="50" y="1160" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="50" y="1160" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
-<text x="70" y="1204" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Auto</text>
-<text x="66" y="1267" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;auto&quot;</text>
-<polyline points="50,1281 900,1281" fill="none" stroke="#444" stroke-width="3"/>
-<text x="66" y="1325" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
-<text x="66" y="1363" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
-<polyline points="475,1160 475,1135 25,1135 25,730 650,730 650,628" fill="none" stroke="#444" stroke-width="3"/>
-<polygon points="650,628 662.0,650.0 638.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="1000" y="1160" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
-<rect x="1000" y="1160" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
-<text x="1020" y="1204" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Camioneta</text>
-<text x="1016" y="1267" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;camioneta&quot;</text>
-<polyline points="1000,1281 1850,1281" fill="none" stroke="#444" stroke-width="3"/>
-<text x="1016" y="1325" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
-<text x="1016" y="1363" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
-<polyline points="1425,1160 1425,1135 1875,1135 1875,730 1250,730 1250,628" fill="none" stroke="#444" stroke-width="3"/>
-<polygon points="1250,628 1262.0,650.0 1238.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
-<text x="45" y="1478" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Subrayado: miembro de clase. Las subclases heredan las propiedades y validaciones de Vehiculo.</text>
+<rect x="50" y="1350" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="50" y="1350" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="70" y="1394" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Auto</text>
+<text x="66" y="1457" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;auto&quot;</text>
+<polyline points="50,1471 900,1471" fill="none" stroke="#444" stroke-width="3"/>
+<text x="66" y="1515" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
+<text x="66" y="1553" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
+<polyline points="475,1350 475,1310 25,1310 25,840 250,840 250,628" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="250,628 262.0,650.0 238.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="1350" width="850" height="224" fill="white" stroke="#444" stroke-width="3"/>
+<rect x="1000" y="1350" width="850" height="66" fill="#555555" stroke="#444" stroke-width="3"/>
+<text x="1020" y="1394" font-family="Arial" font-size="31" font-weight="bold" font-style="normal" text-decoration="none" fill="white">Camioneta</text>
+<text x="1016" y="1457" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="underline" fill="#222222">+ TIPO: str = &quot;camioneta&quot;</text>
+<polyline points="1000,1471 1850,1471" fill="none" stroke="#444" stroke-width="3"/>
+<text x="1016" y="1515" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">+ __init__(placa: str, marca: str, modelo: str,</text>
+<text x="1016" y="1553" font-family="Consolas" font-size="27" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">  color: str): None</text>
+<polyline points="1425,1350 1425,1310 1875,1310 1875,840 1000,840 1000,628" fill="none" stroke="#444" stroke-width="3"/>
+<polygon points="1000,628 1012.0,650.0 988.0,650.0" fill="white" stroke="#444" stroke-width="3"/>
+<text x="45" y="1678" font-family="Consolas" font-size="23" font-weight="normal" font-style="normal" text-decoration="none" fill="#222222">Subrayado: miembro de clase. La asociación al propietario se conserva mediante su código en JSON.</text>
 </svg>
