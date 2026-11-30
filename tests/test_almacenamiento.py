@@ -16,6 +16,7 @@ class AlmacenamientoTests(unittest.TestCase):
         self.ruta = Path(self.temporal.name) / 'datos' / 'estacionamiento.json'
         self.almacen = Almacenamiento(self.ruta)
         self.usuario = Usuario('Ana Pérez', '01234567', 'U1')
+        self.otro_usuario = Usuario('Luis Perez', '01234568', 'U2')
         self.auto = Auto('ABC123', 'Marca', 'Modelo', 'Azul')
         self.moto = Motocicleta('MOT123', 'Honda', 'Modelo', 'Rojo')
         self.e = Estacionamiento('Prueba')
@@ -26,13 +27,13 @@ class AlmacenamientoTests(unittest.TestCase):
         self.temporal.cleanup()
 
     def guardar(self):
-        self.almacen.guardar(self.e, [self.usuario], [self.auto, self.moto])
+        self.almacen.guardar(self.e, [self.usuario, self.otro_usuario], [self.auto, self.moto])
 
     def test_reabrir_recupera_datos_referencias_tarifa_y_cobro(self):
         ahora = datetime.now()
         r = self.e.registrar_ingreso(self.usuario, self.auto, 'A01', ahora)
         self.e.tarifario.actualizar('auto', '9')
-        self.e.reservar(self.usuario, self.moto, 'M01', ahora, ahora+timedelta(minutes=10))
+        self.e.reservar(self.otro_usuario, self.moto, 'M01', ahora, ahora+timedelta(minutes=10))
         self.e.registrar_incidencia(ahora, 'Observación', 'Descripción', self.usuario, self.auto, 'A01')
         self.usuario.autorizado = False
         self.guardar()
@@ -114,4 +115,4 @@ class AlmacenamientoTests(unittest.TestCase):
             self.e.registrar_ingreso(self.usuario, self.auto, 'A01', ahora)
         otro = Auto('DEF456', 'Marca', 'Modelo', 'Gris')
         with self.assertRaises(EspacioNoDisponible):
-            self.e.registrar_ingreso(self.usuario, otro, 'A01', ahora)
+            self.e.registrar_ingreso(self.otro_usuario, otro, 'A01', ahora)

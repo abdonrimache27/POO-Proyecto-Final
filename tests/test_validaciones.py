@@ -44,10 +44,10 @@ class ValidacionesTests(unittest.TestCase):
                 Usuario('Ana Pérez', '01234567', codigo)
 
     def test_placas_normalizadas(self):
-        a = Vehiculo('abc-123', 'Marca', 'Modelo', 'azul', 'auto')
+        a = Vehiculo('abc123', 'Marca', 'Modelo', 'azul', 'auto')
         b = Vehiculo('ABC123', 'Marca', 'Modelo', 'azul', 'auto')
         self.assertEqual(a.placa, b.placa)
-        for placa in ['', 'ABC', 'ABC123456', 'ABC 123', 'ABC@@@']:
+        for placa in ['', 'ABC', 'ABC123456', 'ABC 123', 'ABC@@@', 'ABC-123']:
             with self.subTest(placa=placa), self.assertRaises(ValueError):
                 Vehiculo(placa, 'Marca', 'Modelo', 'azul', 'auto')
 
@@ -78,7 +78,7 @@ class ValidacionesTests(unittest.TestCase):
     def test_menu_rechaza_dni_y_duplicados(self):
         entradas = ['1','U1','Ana Pérez','123456789012','texto','01234567',
                     '1','U2','Otra Persona','01234567','12345678',
-                    '2','3','abc-123','Marca','Modelo','azul',
+                    '2','3','abc123','Marca','Modelo','azul',
                     '2','3','ABC123','DEF456','Marca','Modelo','rojo','0']
         salida = StringIO()
         with tempfile.TemporaryDirectory() as carpeta, patch('builtins.input', side_effect=entradas), redirect_stdout(salida):

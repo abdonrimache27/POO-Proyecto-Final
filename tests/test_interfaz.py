@@ -52,12 +52,7 @@ class InterfazTests(unittest.TestCase):
 
     def usuario(self):
         f = self.app.nuevo_usuario()
-        self.completar(f, {'Código': 'U1', 'Nombre completo': 'Ana Pérez', 'DNI': '01234567'})
-        self.confirmar(f)
-
-    def vehiculo(self):
-        f = self.app.nuevo_vehiculo()
-        self.completar(f, {'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
+        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': '01234567', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
         self.confirmar(f)
 
     def ingreso(self, reserva=False):
@@ -70,7 +65,7 @@ class InterfazTests(unittest.TestCase):
 
     def test_dni_con_letras_preserva_formulario_y_admite_correccion(self):
         f = self.app.nuevo_usuario()
-        self.completar(f, {'Código': 'U1', 'Nombre completo': 'Ana Pérez', 'DNI': 'abc'})
+        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': 'abc', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
         self.confirmar(f)
         self.assertIn('solo admite números', f.error.cget('text'))
         self.assertEqual(f.entradas['Nombre completo'].get(), 'Ana Pérez')
@@ -81,7 +76,6 @@ class InterfazTests(unittest.TestCase):
 
     def test_ingreso_cobro_insuficiente_y_pago_libera_espacio(self):
         self.usuario()
-        self.vehiculo()
         self.ingreso()
         self.assertIn('TICKET DE INGRESO', self.documentos[-1][1])
         self.app.seccion = 'Ingresos y salidas'
@@ -101,7 +95,6 @@ class InterfazTests(unittest.TestCase):
 
     def test_reserva_y_cancelacion(self):
         self.usuario()
-        self.vehiculo()
         self.ingreso(True)
         self.app.seccion = 'Reservas'
         self.app.refrescar()
@@ -121,8 +114,9 @@ class InterfazTests(unittest.TestCase):
     def test_espacios_filtrados_al_cambiar_vehiculo(self):
         from vehiculo import Motocicleta
         self.usuario()
-        self.vehiculo()
-        self.app.vehiculos.append(Motocicleta('MOT123', 'Honda', 'Modelo', 'Rojo'))
+        moto = Motocicleta('MOT123', 'Honda', 'Modelo', 'Rojo')
+        moto.asignar_propietario(self.app.usuarios[0])
+        self.app.vehiculos.append(moto)
         f = self.app.nuevo_movimiento()
         f.ventana.withdraw()
         f.entradas['Vehículo'].set('MOT123 · motocicleta')
@@ -135,11 +129,32 @@ class InterfazTests(unittest.TestCase):
         self.confirmar(f)
         self.assertEqual(self.app.estacionamiento.registros[0].espacio.numero, 'M01')
 
+    def test_usuario_selecciona_su_placa_y_avisa_si_esta_dentro(self):
+        from registro import registrar
+        self.usuario()
+        registrar(self.app.usuarios, self.app.vehiculos, dict(nombre='Luis Perez', dni='00000002',
+                  placa='MOT123', tipo='motocicleta', marca='Honda', modelo='Modelo', color='Rojo'))
+        f = self.app.nuevo_movimiento()
+        f.ventana.withdraw()
+        self.assertEqual(f.entradas['Vehículo'].get(), 'ABC123 · auto')
+        f.entradas['Usuario'].current(1)
+        f.entradas['Usuario'].event_generate('<<ComboboxSelected>>')
+        self.raiz.update()
+        self.assertEqual(f.entradas['Vehículo'].get(), 'MOT123 · motocicleta')
+        self.assertEqual(len(f.entradas['Vehículo'].cget('values')), 1)
+        self.confirmar(f)
+        f = self.app.nuevo_movimiento()
+        f.ventana.withdraw()
+        f.entradas['Usuario'].current(1)
+        f.entradas['Usuario'].event_generate('<<ComboboxSelected>>')
+        self.raiz.update()
+        self.assertIn('ya está dentro', f.error.cget('text'))
+        self.assertEqual(f.entradas['Espacio'].get(), '')
+
     def test_no_ofrece_ocupados_y_respeta_reserva_propia(self):
         from personas import Usuario
         from datetime import datetime, timedelta
         self.usuario()
-        self.vehiculo()
         u, v = self.app.usuarios[0], self.app.vehiculos[0]
         ahora = datetime.now()
         self.app.estacionamiento.reservar(u, v, 'A02', ahora, ahora+timedelta(minutes=10))
@@ -152,12 +167,13 @@ class InterfazTests(unittest.TestCase):
 
     def test_sin_cupos_no_confirma_ingreso(self):
         from vehiculo import Auto
+        from personas import Usuario
         from datetime import datetime
         self.usuario()
-        self.vehiculo()
         for n in range(1, 6):
             v = Auto(f'AAA{n:03}', 'Marca', 'Modelo', 'Azul')
-            self.app.estacionamiento.registrar_ingreso(self.app.usuarios[0], v, f'A{n:02}', datetime.now())
+            u = Usuario('Otro Usuario', f'{n:08}', f'OTRO{n}')
+            self.app.estacionamiento.registrar_ingreso(u, v, f'A{n:02}', datetime.now())
         f = self.app.nuevo_movimiento()
         f.ventana.withdraw()
         self.assertEqual(f.entradas['Espacio'].get(), '')

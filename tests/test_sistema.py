@@ -11,7 +11,7 @@ class ProjectTests(unittest.TestCase):
         self.now = datetime(2026, 10, 25, 8)
         self.fin = self.now + timedelta(minutes=30)
         self.usuario = Usuario("Ana Demo", "00000001", "U1")
-        self.car = Vehiculo("DEM-001", "M", "X", "azul", "auto")
+        self.car = Vehiculo("DEM001", "M", "X", "azul", "auto")
         self.lot = Estacionamiento("Demo")
         self.espacio = self.lot.agregar_espacio("A1", "A", "auto")
         self.lot.agregar_espacio("A2", "A", "auto")
