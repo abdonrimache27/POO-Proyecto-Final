@@ -52,7 +52,9 @@ class InterfazTests(unittest.TestCase):
 
     def usuario(self):
         f = self.app.nuevo_usuario()
-        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': '01234567', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
+        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': '01234567', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota'})
+        self.assertNotIn('Modelo', f.entradas)
+        self.assertNotIn('Color', f.entradas)
         self.confirmar(f)
 
     def ingreso(self, reserva=False):
@@ -65,7 +67,7 @@ class InterfazTests(unittest.TestCase):
 
     def test_dni_con_letras_preserva_formulario_y_admite_correccion(self):
         f = self.app.nuevo_usuario()
-        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': 'abc', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota', 'Modelo': 'Yaris', 'Color': 'Azul'})
+        self.completar(f, {'Nombre completo': 'Ana Pérez', 'DNI': 'abc', 'Tipo': 'Auto', 'Placa': 'ABC123', 'Marca': 'Toyota'})
         self.confirmar(f)
         self.assertIn('solo admite números', f.error.cget('text'))
         self.assertEqual(f.entradas['Nombre completo'].get(), 'Ana Pérez')

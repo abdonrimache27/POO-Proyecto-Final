@@ -19,7 +19,7 @@ class PruebasWeb(unittest.TestCase):
         self.s = SistemaCompartido(self.ruta)
         for n, placa in enumerate(('ABC123', 'DEF456')):
             self.s.operar('registro', dict(nombre='Ana Perez' if n == 0 else 'Luis Perez', dni=f'{1234567+n:08}',
-                tipo='auto', placa=placa, marca='Toyota', modelo='Yaris', color='Azul'))
+                tipo='auto', placa=placa, marca='Toyota'))
 
     def ingresar(self, placa='ABC123'):
         return self.s.operar('ingreso', dict(usuario='REG-0001' if placa == 'ABC123' else 'REG-0002', vehiculo=placa, espacio='A01'))
@@ -76,6 +76,8 @@ class PruebasWeb(unittest.TestCase):
         self.assertEqual(len(self.s.usuarios), 2)
         nuevo = SistemaCompartido(self.ruta)
         self.assertIs(nuevo.vehiculos[0].propietario, nuevo.usuarios[0])
+        self.assertEqual(nuevo.vehiculos[0].modelo, 'No especificado')
+        self.assertEqual(nuevo.vehiculos[0].color, 'No especificado')
         nuevo.operar('registro', dict(nombre='Otra Persona', dni='00000003',
             tipo='auto', placa='GHI789', marca='Marca', modelo='Modelo', color='Azul'))
         self.assertEqual(nuevo.usuarios[-1].codigo_usuario, 'REG-0003')
