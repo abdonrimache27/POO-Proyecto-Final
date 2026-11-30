@@ -74,6 +74,7 @@ class Cotizacion:
 
     def detalle(self):
         return (f'Ticket: {self.registro.codigo:06d}\n'
+                f'Propietario: {self.registro.usuario.nombre_completo}\n'
                 f'Placa: {self.registro.vehiculo.placa}\n'
                 f'Ingreso: {self.registro.entrada:%d/%m/%Y %H:%M:%S}\n'
                 f'Salida: {self.salida:%d/%m/%Y %H:%M:%S}\n'

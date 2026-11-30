@@ -43,6 +43,10 @@ class Almacenamiento:
                 raise ValueError('Versión del archivo no compatible')
             usuarios = [Usuario.desde_diccionario(u) for u in datos['usuarios']]
             vehiculos = [Vehiculo.desde_diccionario(v) for v in datos['vehiculos']]
+            propietarios = {u.codigo_usuario: u for u in usuarios}
+            for vehiculo, guardado in zip(vehiculos, datos['vehiculos']):
+                if guardado.get('propietario') is not None:
+                    vehiculo.asignar_propietario(propietarios[guardado['propietario']])
             for valores in ([u.codigo_usuario for u in usuarios],
                             [u.documento for u in usuarios], [v.placa for v in vehiculos]):
                 if len(valores) != len(set(valores)):

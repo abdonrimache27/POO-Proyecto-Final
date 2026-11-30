@@ -40,10 +40,10 @@ def codigo(valor, campo="Código"):
 
 
 def placa(valor):
-    valor = texto(valor, "Placa", 7).upper()
-    if re.fullmatch(r"[A-Z0-9]{3}-?[A-Z0-9]{3}", valor) is None:
-        raise ValueError("La placa debe tener 6 letras o números; guion opcional en el centro")
-    return valor.replace("-", "")
+    valor = texto(valor, "Placa").upper()
+    if re.fullmatch(r"[A-Z0-9]{6}", valor) is None:
+        raise ValueError("La placa debe tener exactamente 6 letras o números, sin espacios ni guiones")
+    return valor
 
 
 def entero_positivo(valor, campo="Número", maximo=None):

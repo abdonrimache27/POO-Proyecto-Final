@@ -20,14 +20,13 @@ def dibujar(c, seccion='Resumen', usuarios=0, estacionamiento=None):
     t(74, 30, 'ESTACIONA', 14, 'white', True)
     t(75, 54, 'Gestión de estacionamiento', 8, '#ADBDD1')
     t(26, 113, 'PRINCIPAL', 9, '#8FA3BD', True)
-    for i, item in enumerate(['Resumen', 'Usuarios', 'Vehículos', 'Ingresos y salidas',
+    for i, item in enumerate(['Resumen', 'Usuarios y vehículos', 'Ingresos y salidas',
                               'Reservas', 'Incidencias', 'Tarifario', 'Comprobantes']):
         y = 146 + i*49
         if item == seccion:
             caja(14, y-8, 192, 39, '#2B4260', '#2B4260')
             caja(14, y-8, 3, 39, '#28B79B', '#28B79B')
-        t(29, y, f'{i+1:02}', 10, '#8FA3BD')
-        t(61, y-1, item, 11, 'white' if item == seccion else '#C0CDDC', item == seccion)
+        t(29, y-1, item, 11, 'white' if item == seccion else '#C0CDDC', item == seccion)
     t(26, 714, 'TRABAJO FINAL DE POO', 9, '#9DB0C7', True)
     t(26, 737, 'Operador de turno', 10, 'white')
     caja(220, 0, 980, 78)
@@ -79,7 +78,5 @@ def dibujar(c, seccion='Resumen', usuarios=0, estacionamiento=None):
     t(275, 690, 'Comienza una operación', 13, TEXTO, True)
     t(275, 721, f'{usuarios} usuarios registrados · 5 espacios por tipo de vehículo', 10, GRIS)
     caja(785, 697, 165, 43, 'white', '#CAD6E3')
-    t(806, 709, 'Registrar usuario', 10, TEXTO, True)
-    caja(967, 697, 176, 43, '#216AAB', '#216AAB')
-    t(991, 709, 'Registrar ingreso', 10, 'white', True)
+    t(806, 709, 'Nuevo registro', 10, TEXTO, True)
 

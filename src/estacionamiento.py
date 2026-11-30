@@ -68,11 +68,15 @@ class Estacionamiento:
         raise ValueError("El espacio no existe")
 
     def _validar_acceso(self, usuario, vehiculo, espacio):
+        if vehiculo.propietario is not None and vehiculo.propietario is not usuario:
+            raise ValueError('La placa no pertenece al propietario seleccionado')
         if not usuario.autorizado:
             raise ValueError("Usuario no autorizado")
         if not espacio.admite(vehiculo):
             raise ValueError("Tipo de vehículo incompatible")
         for record in self.__registros:
+            if record.usuario.codigo_usuario == usuario.codigo_usuario and record.salida is None:
+                raise VehiculoYaIngresado('El usuario ya está dentro del garaje')
             if (record.vehiculo.placa == vehiculo.placa
                     and record.salida is None):
                 raise VehiculoYaIngresado("El vehículo ya está dentro")
@@ -213,7 +217,7 @@ class Estacionamiento:
             raise ValueError("El registro no pertenece a este estacionamiento")
         tarifa = self.__tarifas_ingreso[registro.codigo]
         return (f"\nTICKET DE INGRESO {registro.codigo:06d}\n"
-                f"{self.nombre}\nPlaca: {registro.vehiculo.placa}\n"
+                f"{self.nombre}\nPropietario: {registro.usuario.nombre_completo}\nPlaca: {registro.vehiculo.placa}\n"
                 f"Vehículo: {registro.vehiculo.tipo}\nEspacio: {registro.espacio.numero}\n"
                 f"Ingreso: {registro.entrada:%d/%m/%Y %H:%M:%S}\n"
                 f"Tarifa: S/ {tarifa:.2f} por hora iniciada\n"

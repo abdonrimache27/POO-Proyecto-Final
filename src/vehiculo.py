@@ -11,6 +11,19 @@ class Vehiculo:
         self.__modelo = texto(modelo, "Modelo", 40)
         self.__color = texto(color, "Color", 40)
         self.tipo = tipo
+        self.__propietario = None
+
+    @property
+    def propietario(self):
+        return self.__propietario
+
+    def asignar_propietario(self, usuario):
+        from personas import Usuario
+        if not isinstance(usuario, Usuario):
+            raise ValueError('Seleccione un propietario válido')
+        if self.__propietario is not None:
+            raise ValueError('El vehículo ya tiene propietario')
+        self.__propietario = usuario
 
     @property
     def placa(self):
@@ -43,7 +56,8 @@ class Vehiculo:
 
     def a_diccionario(self) -> dict:
         return {"tipo": self.tipo, "placa": self.placa, "marca": self.marca,
-                "modelo": self.modelo, "color": self.color}
+                "modelo": self.modelo, "color": self.color,
+                "propietario": self.propietario.codigo_usuario if self.propietario else None}
 
     @classmethod
     def desde_diccionario(cls, datos: dict):

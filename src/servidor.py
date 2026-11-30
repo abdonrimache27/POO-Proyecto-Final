@@ -9,8 +9,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from almacenamiento import Almacenamiento
-from personas import Usuario
-from vehiculo import Vehiculo
+from registro import registrar
 from cobros import Pago
 from validaciones import entero_positivo
 
@@ -62,19 +61,18 @@ class SistemaCompartido:
         ahora = datetime.now()
         if accion == 'estado':
             return self.estado()
-        if accion == 'usuario':
-            u = Usuario(d['nombre'], d['dni'], d['codigo'])
-            if any(x.documento == u.documento or x.codigo_usuario == u.codigo_usuario for x in self.usuarios):
-                raise ValueError('El DNI o código ya está registrado')
-            self.usuarios.append(u)
-        elif accion == 'vehiculo':
-            v = Vehiculo.desde_diccionario(d)
-            if any(x.placa == v.placa for x in self.vehiculos):
-                raise ValueError('La placa ya está registrada')
-            self.vehiculos.append(v)
+        if accion == 'registro':
+            u = registrar(self.usuarios, self.vehiculos, d)
+            return {'mensaje': f'Registro {u.codigo_usuario} guardado correctamente'}
+        elif accion == 'vincular':
+            u = self.buscar(self.usuarios, 'codigo_usuario', d['usuario'])
+            v = self.buscar(self.vehiculos, 'placa', d['vehiculo'])
+            v.asignar_propietario(u)
         elif accion in ('ingreso', 'reserva'):
             u = self.buscar(self.usuarios, 'codigo_usuario', d['usuario'])
             v = self.buscar(self.vehiculos, 'placa', d['vehiculo'])
+            if v.propietario is not u:
+                raise ValueError('La placa no está vinculada al propietario seleccionado')
             if accion == 'ingreso':
                 r = e.registrar_ingreso(u, v, d['espacio'], ahora)
                 return {'mensaje': e.ticket_ingreso(r)}

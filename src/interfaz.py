@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
 from diseno import dibujar, TEXTO, GRIS, FONDO
-from personas import Usuario
+from registro import registrar
 from vehiculo import Motocicleta, Mototaxi, Auto, Camioneta
 from cobros import Pago, importe
 from validaciones import codigo, nombre, dni, placa, texto, entero_positivo
@@ -79,7 +79,7 @@ class Formulario:
 
 
 class Aplicacion:
-    SECCIONES = ('Resumen', 'Usuarios', 'Vehículos', 'Ingresos y salidas',
+    SECCIONES = ('Resumen', 'Usuarios y vehículos', 'Ingresos y salidas',
                  'Reservas', 'Incidencias', 'Tarifario', 'Comprobantes')
     TIPOS = {'Motocicleta': Motocicleta, 'Mototaxi': Mototaxi,
              'Auto': Auto, 'Camioneta': Camioneta}
@@ -138,8 +138,7 @@ class Aplicacion:
         elif self.seccion == 'Resumen' and 697 <= evento.y <= 740:
             if 785 <= evento.x <= 950:
                 self.nuevo_usuario()
-            elif 967 <= evento.x <= 1143:
-                self.nuevo_movimiento()
+
 
     def tabla(self, columnas, filas):
         marco = tk.Frame(self.panel, bg='white')
@@ -176,15 +175,15 @@ class Aplicacion:
         def boton(etiqueta, accion):
             ttk.Button(barra, text=etiqueta, command=accion).pack(side='left', padx=(0, 8))
         e = self.estacionamiento
-        if self.seccion == 'Usuarios':
-            boton('Nuevo usuario', self.nuevo_usuario)
+        if self.seccion == 'Usuarios y vehículos':
+            boton('Nuevo registro', self.nuevo_usuario)
             boton('Cambiar autorización', self.autorizacion)
-            self.tabla(('Código', 'Nombre', 'DNI', 'Autorizado'),
-                       [(u.codigo_usuario, u.nombre_completo, u.documento, 'Sí' if u.autorizado else 'No') for u in self.usuarios])
-        elif self.seccion == 'Vehículos':
-            boton('Nuevo vehículo', self.nuevo_vehiculo)
-            self.tabla(('Placa', 'Tipo', 'Marca', 'Modelo', 'Color'),
-                       [(v.placa, v.tipo, v.marca, v.modelo, v.color) for v in self.vehiculos])
+            if any(v.propietario is None for v in self.vehiculos):
+                boton('Vincular datos anteriores', self.vincular)
+            self.tabla(('Código', 'Nombre', 'DNI', 'Placas', 'Autorizado'),
+                       [(u.codigo_usuario, u.nombre_completo, u.documento,
+                         ', '.join(v.placa for v in self.vehiculos if v.propietario is u) or 'Sin vehículo',
+                         'Sí' if u.autorizado else 'No') for u in self.usuarios])
         elif self.seccion == 'Ingresos y salidas':
             boton('Registrar ingreso', self.nuevo_movimiento)
             boton('Cobrar y registrar salida', self.salida)
@@ -221,25 +220,26 @@ class Aplicacion:
 
     def nuevo_usuario(self):
         def guardar(f):
-            cod = f.valor('Código', codigo)
-            if any(u.codigo_usuario == cod for u in self.usuarios):
-                raise ErrorCampo('Código', 'El código ya está registrado')
-            nom = f.valor('Nombre completo', nombre)
-            documento = f.valor('DNI', dni)
-            if any(u.documento == documento for u in self.usuarios):
-                raise ErrorCampo('DNI', 'El DNI ya está registrado')
-            self.usuarios.append(Usuario(nom, documento, cod))
-        return Formulario(self, 'Nuevo usuario', [('Código', None), ('Nombre completo', None), ('DNI', None)], guardar)
+            datos = {'nombre': f.valor('Nombre completo', nombre), 'dni': f.valor('DNI', dni),
+                     'placa': f.valor('Placa', placa), 'tipo': self.TIPOS[f.valor('Tipo')].TIPO}
+            for campo in ('Marca', 'Modelo', 'Color'):
+                datos[campo.lower()] = f.valor(campo, lambda v, c=campo: texto(v, c, 40))
+            usuario = registrar(self.usuarios, self.vehiculos, datos)
+            return 'Registro completado', f'Código: {usuario.codigo_usuario}\nPropietario: {usuario.nombre_completo}\nPlaca: {datos["placa"]}'
+        return Formulario(self, 'Registrar propietario y vehículo',
+                          [('Nombre completo', None), ('DNI', None), ('Tipo', list(self.TIPOS)),
+                           ('Placa', None), ('Marca', None), ('Modelo', None), ('Color', None)], guardar)
 
-    def nuevo_vehiculo(self):
+    def vincular(self):
+        usuarios = {f'{u.codigo_usuario} · {u.nombre_completo}': u for u in self.usuarios}
+        vehiculos = {f'{v.placa} · {v.tipo}': v for v in self.vehiculos if v.propietario is None}
+        if not usuarios or not vehiculos:
+            return
         def guardar(f):
-            identificador = f.valor('Placa', placa)
-            if any(v.placa == identificador for v in self.vehiculos):
-                raise ErrorCampo('Placa', 'La placa ya está registrada')
-            valores = [f.valor(c, lambda v, c=c: texto(v, c, 40)) for c in ['Marca', 'Modelo', 'Color']]
-            self.vehiculos.append(self.TIPOS[f.valor('Tipo')](identificador, *valores))
-        return Formulario(self, 'Nuevo vehículo', [('Tipo', list(self.TIPOS)), ('Placa', None),
-                          ('Marca', None), ('Modelo', None), ('Color', None)], guardar)
+            vehiculos[f.valor('Vehículo')].asignar_propietario(usuarios[f.valor('Usuario')])
+        return Formulario(self, 'Vincular datos anteriores',
+                          [('Usuario', list(usuarios)), ('Vehículo', list(vehiculos))], guardar,
+                          'Seleccione el propietario real de la placa guardada anteriormente.')
 
     def nuevo_movimiento(self, reserva=False):
         if not self.usuarios or not self.vehiculos:
@@ -252,7 +252,13 @@ class Aplicacion:
         if reserva:
             campos.append(('Duración en minutos', None))
         def guardar(f):
-            u, v = usuarios[f.valor('Usuario')], vehiculos[f.valor('Vehículo')]
+            u = usuarios[f.valor('Usuario')]
+            v = vehiculos.get(f.valor('Vehículo'))
+            if v is None or v.propietario is not u:
+                raise ErrorCampo('Vehículo', 'El usuario no tiene un vehículo vinculado')
+            mensaje = self.impedimento(u, v)
+            if mensaje:
+                raise ValueError(mensaje)
             elegidos = self.espacios_para(u, v, reserva)
             e = espacios.get(f.valor('Espacio'))
             if e is None or e not in elegidos:
@@ -270,25 +276,43 @@ class Aplicacion:
         def actualizar_espacios(_=None):
             nonlocal espacios
             u = usuarios[f.valor('Usuario')]
-            v = vehiculos[f.valor('Vehículo')]
-            permitidos = self.espacios_para(u, v, reserva)
+            v = vehiculos.get(f.valor('Vehículo'))
+            permitidos = self.espacios_para(u, v, reserva) if v else []
             espacios = {f'{e.numero} · {e.tipo_permitido} · {e.estado}': e for e in self.estacionamiento.espacios}
             opciones = [etiqueta for etiqueta, espacio in espacios.items() if espacio in permitidos]
             entrada = f.entradas['Espacio']
             anterior = entrada.get()
             entrada.configure(values=opciones, state='readonly' if opciones else 'disabled')
             entrada.set(anterior if anterior in opciones else opciones[0] if opciones else '')
-            f.error.configure(text='' if opciones else 'No hay espacios disponibles para este vehículo y usuario.')
-        for campo in ('Usuario', 'Vehículo'):
-            f.entradas[campo].bind('<<ComboboxSelected>>', actualizar_espacios)
-        actualizar_espacios()
+            mensaje = self.impedimento(u, v)
+            f.error.configure(text=mensaje or ('' if opciones else 'No hay espacios disponibles para este tipo de vehículo.'))
+        def actualizar_vehiculo(_=None):
+            u = usuarios[f.valor('Usuario')]
+            opciones = [etiqueta for etiqueta, v in vehiculos.items() if v.propietario is u]
+            entrada = f.entradas['Vehículo']
+            entrada.configure(values=opciones, state='readonly' if opciones else 'disabled')
+            entrada.set(opciones[0] if opciones else '')
+            actualizar_espacios()
+        f.entradas['Usuario'].bind('<<ComboboxSelected>>', actualizar_vehiculo)
+        f.entradas['Vehículo'].bind('<<ComboboxSelected>>', actualizar_espacios)
+        actualizar_vehiculo()
         return f
+
+    def impedimento(self, usuario, vehiculo):
+        if any(r.usuario.codigo_usuario == usuario.codigo_usuario and r.salida is None
+               for r in self.estacionamiento.registros):
+            return 'El usuario ya está dentro del garaje.'
+        if not usuario.autorizado:
+            return 'El usuario no está autorizado.'
+        if vehiculo is None or vehiculo.propietario is not usuario:
+            return 'El usuario no tiene un vehículo vinculado. Revise el registro.'
+        return ''
 
     def espacios_para(self, usuario, vehiculo, reserva=False):
         ahora = datetime.now()
         e = self.estacionamiento
         e.actualizar(ahora)
-        if not usuario.autorizado or any(r.vehiculo.placa == vehiculo.placa and r.salida is None for r in e.registros):
+        if self.impedimento(usuario, vehiculo) or any(r.vehiculo.placa == vehiculo.placa and r.salida is None for r in e.registros):
             return []
         activa = next((r for r in e.reservas if r.estado == 'activa' and r.vehiculo.placa == vehiculo.placa), None)
         if activa:
