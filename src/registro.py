@@ -8,7 +8,8 @@ def registrar(usuarios, vehiculos, datos):
                if u.codigo_usuario.startswith('REG-') and u.codigo_usuario[4:].isdigit()]
     codigo = f'REG-{max(numeros, default=0) + 1:04}'
     usuario = Usuario(datos['nombre'], datos['dni'], codigo)
-    vehiculo = Vehiculo.desde_diccionario(datos)
+    datos_vehiculo = {'modelo': 'No especificado', 'color': 'No especificado', **datos}
+    vehiculo = Vehiculo.desde_diccionario(datos_vehiculo)
     if any(u.documento == usuario.documento for u in usuarios):
         raise ValueError('El DNI ya está registrado')
     if any(v.placa == vehiculo.placa for v in vehiculos):

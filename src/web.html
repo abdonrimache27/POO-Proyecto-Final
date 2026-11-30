@@ -49,7 +49,7 @@ function filtrar(){
  $('disponibilidad').textContent=mensaje;
 }
 function operar(a){let h='';const tipos=Object.keys(estado.tarifas).map(t=>[t,t]);
-if(a==='registro')h=campo('nombre','Nombre completo')+campo('dni','DNI')+campo('placa','Placa')+seleccionar('tipo','Tipo',tipos)+campo('marca','Marca')+campo('modelo','Modelo')+campo('color','Color');
+if(a==='registro')h=campo('nombre','Nombre completo')+campo('dni','DNI')+campo('placa','Placa')+seleccionar('tipo','Tipo',tipos)+campo('marca','Marca');
 if(a==='vincular')h=seleccionar('usuario','Propietario',estado.usuarios.map(u=>[u.codigo,u.nombre]))+seleccionar('vehiculo','Placa anterior',estado.vehiculos.filter(v=>!v.propietario).map(v=>[v.placa,v.placa+' · '+v.tipo]));
 if(a==='ingreso'||a==='reserva')h=seleccionar('usuario','Usuario',estado.usuarios.map(u=>[u.codigo,u.nombre]))+seleccionar('vehiculo','Vehículo',[])+seleccionar('espacio','Espacio',[])+'<p id="disponibilidad" role="status"></p>'+(a==='reserva'?campo('minutos','Duración en minutos','number'):'');
 if(a==='cotizar')h=seleccionar('codigo','Ticket',estado.registros.filter(r=>!r.salida).map(r=>[r.codigo,r.codigo+' · '+r.vehiculo+' · '+propietario(r.usuario)]));

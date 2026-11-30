@@ -222,13 +222,12 @@ class Aplicacion:
         def guardar(f):
             datos = {'nombre': f.valor('Nombre completo', nombre), 'dni': f.valor('DNI', dni),
                      'placa': f.valor('Placa', placa), 'tipo': self.TIPOS[f.valor('Tipo')].TIPO}
-            for campo in ('Marca', 'Modelo', 'Color'):
-                datos[campo.lower()] = f.valor(campo, lambda v, c=campo: texto(v, c, 40))
+            datos['marca'] = f.valor('Marca', lambda v: texto(v, 'Marca', 40))
             usuario = registrar(self.usuarios, self.vehiculos, datos)
             return 'Registro completado', f'Código: {usuario.codigo_usuario}\nPropietario: {usuario.nombre_completo}\nPlaca: {datos["placa"]}'
         return Formulario(self, 'Registrar propietario y vehículo',
                           [('Nombre completo', None), ('DNI', None), ('Tipo', list(self.TIPOS)),
-                           ('Placa', None), ('Marca', None), ('Modelo', None), ('Color', None)], guardar)
+                           ('Placa', None), ('Marca', None)], guardar)
 
     def vincular(self):
         usuarios = {f'{u.codigo_usuario} · {u.nombre_completo}': u for u in self.usuarios}
