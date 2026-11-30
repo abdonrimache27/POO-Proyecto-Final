@@ -29,3 +29,5 @@ Los archivos previos sin propietario requieren vinculación explícita desde la 
 La selección de usuario limita las placas a las que le pertenecen. También filtra plazas
 por tipo, disponibilidad y reservas. El dominio impide que un usuario tenga dos ingresos
 abiertos, además de comprobar la placa y el espacio. La salida muestra propietario y placa.
+
+El registro conjunto solicita nombre completo, DNI, placa, tipo y marca. Modelo y color no se solicitan; sus datos anteriores se conservan. En registros nuevos se guardan como No especificado para mantener compatible el formato JSON.
